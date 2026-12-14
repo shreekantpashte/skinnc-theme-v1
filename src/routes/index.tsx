@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { CountUp, Reveal, SplitWords } from "../components/motion";
+import { InstagramReels } from "../components/instagram-reels";
 import { CtaBand, Eyebrow, MAPS, WA, WA_BOOK, btnDark, btnGhostLight, btnLight, btnOutline, h2Class as h2 } from "../components/site";
 
 export const Route = createFileRoute("/")({
@@ -59,13 +60,6 @@ const reviews = [
   { name: "Divya Patil", date: "2 weeks ago", treatment: "Meso Hair Infusion", url: "https://maps.app.goo.gl/cahjiLTZqSKuC9Bz6", text: "I visited for my hair fall concern and tried the Meso Hair Infusion treatment. Honestly, I was a little nervous about the microneedling at first, but ma’am made me feel very comfortable and explained the procedure properly. The overall experience was good, and the treatment was much more comfortable than I expected. I’ll definitely continue my sessions and am looking forward to seeing more results. If you are in PCMC and have any skin or hair concerns, you can definitely visit Skinn C aesthetic clinic." },
 ];
 
-const instagramVideos = [
-  "/videos/instagram/instagram-01.mp4",
-  "/videos/instagram/instagram-02.mp4",
-  "/videos/instagram/instagram-03.mp4",
-  "/videos/instagram/instagram-04.mp4",
-  "/videos/instagram/instagram-05.mp4",
-];
 
 
 
@@ -75,7 +69,6 @@ function Stars({ className = "" }: { className?: string }) {
 
 function HomePage() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [selectedInstagramVideo, setSelectedInstagramVideo] = useState<number | null>(null);
   const [videoPaused, setVideoPaused] = useState(false);
   const [videoMuted, setVideoMuted] = useState(true);
   const [videoProgress, setVideoProgress] = useState(0);
@@ -96,13 +89,6 @@ function HomePage() {
     const t = setTimeout(() => setCurrentSlide((p) => (p + 1) % slides.length), SLIDE_MS);
     return () => clearTimeout(t);
   }, [currentSlide]);
-
-  useEffect(() => {
-    if (selectedInstagramVideo === null) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSelectedInstagramVideo(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [selectedInstagramVideo]);
 
   useEffect(() => {
     const v = approachVideo.current;
@@ -477,60 +463,7 @@ function HomePage() {
       </section>
 
       {/* ───────── INSTAGRAM ───────── */}
-      <section className="w-full py-24 md:py-36 px-6 md:px-12">
-        <div className="max-w-[90rem] mx-auto">
-          <div className="mb-14 md:mb-20 flex flex-col items-center text-center">
-            <Reveal><Eyebrow center>@skinnc_aesthetics</Eyebrow></Reveal>
-            <Reveal delay={100}><h2 className={`${h2} mb-4`}>From Our <em>Instagram</em></h2></Reveal>
-            <Reveal delay={200}><p className="text-[#66574D] text-[1.05rem] md:text-[1.15rem] max-w-2xl leading-[1.7]">A glimpse into our treatments, results and clinic experience.</p></Reveal>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-5">
-            {instagramVideos.map((video, index) => (
-              <Reveal key={video} delay={index * 100} className={index === 4 ? "col-span-2 md:col-span-1" : ""}>
-                <button
-                  type="button"
-                  onClick={() => setSelectedInstagramVideo(index)}
-                  onMouseEnter={(e) => e.currentTarget.querySelector("video")?.play().catch(() => {})}
-                  onMouseLeave={(e) => { const v = e.currentTarget.querySelector("video"); if (v) { v.pause(); v.currentTime = 0.1; } }}
-                  className={`group relative w-full overflow-hidden rounded-[1rem] bg-[#E2D8CB] text-left ${index === 4 ? "aspect-[16/10] md:aspect-[9/16]" : "aspect-[9/16]"} block`}
-                  aria-label={`Play Instagram video ${index + 1}`}
-                >
-                                    <video src={video} poster={video.replace("/videos/instagram/", "/images/posters/").replace(".mp4", ".webp")} muted loop playsInline preload="none" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <span className="absolute inset-0 bg-gradient-to-t from-[#1A1512]/50 to-transparent opacity-70 group-hover:opacity-30 transition-opacity duration-500" />
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex items-center justify-center w-14 h-14 rounded-full bg-[#F9F6F0]/90 backdrop-blur text-[#3E3028] shadow-lg transition-all duration-500 group-hover:scale-75 group-hover:opacity-0">
-                      <Play className="w-5 h-5 ml-0.5" fill="currentColor" />
-                    </span>
-                  </span>
-                </button>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-14 md:mt-16 text-center">
-            <a href="https://www.instagram.com/skinnc_aesthetics/" target="_blank" rel="noopener noreferrer" className={btnOutline}>
-              Visit Us on Instagram <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {selectedInstagramVideo !== null && (
-        <div
-          className="fade-up fixed inset-0 z-[100] flex items-center justify-center bg-[#1A1512]/90 backdrop-blur-md p-4 md:p-8"
-          style={{ animationDuration: "300ms" }}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Instagram video player"
-          onClick={() => setSelectedInstagramVideo(null)}
-        >
-          <button type="button" autoFocus onClick={() => setSelectedInstagramVideo(null)} className="absolute top-5 right-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#F9F6F0]/40 text-[#F9F6F0] text-2xl hover:bg-[#F9F6F0]/10 transition-colors" aria-label="Close video">×</button>
-          <div className="relative w-full max-w-[420px] max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
-            <video key={instagramVideos[selectedInstagramVideo]} src={instagramVideos[selectedInstagramVideo]} autoPlay controls playsInline className="w-full max-h-[90vh] object-contain bg-black shadow-2xl" />
-          </div>
-        </div>
-      )}
+      <InstagramReels />
 
       {/* ───────── CTA ───────── */}
       <CtaBand eyebrow="Ready to get started?" title="Let's Talk About" accent="Your Concerns" text="Schedule a personalised consultation to discuss your skin, hair or aesthetic goals with our trusted team.">

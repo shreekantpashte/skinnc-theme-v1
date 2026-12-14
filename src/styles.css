@@ -410,3 +410,19 @@ body::before {
   background: linear-gradient(to right, #F9F6F0 var(--p, 0%), rgba(249, 246, 240, 0.3) var(--p, 0%)); }
 .video-seek::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #F9F6F0; }
 .video-seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #F9F6F0; }
+
+/* Instagram reels phone: short tap feedback, kept even with reduced motion (one-off, not looping) */
+.reel-feed { scrollbar-width: none; }
+.reel-feed::-webkit-scrollbar { display: none; }
+.reel-beat { animation: reel-beat .45s cubic-bezier(.2, 1.6, .4, 1) !important; }
+@keyframes reel-beat { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.reel-burst { animation: reel-burst .9s ease-out forwards !important; }
+@keyframes reel-burst {
+  0% { transform: scale(0) rotate(-12deg); opacity: 0; }
+  15% { transform: scale(1.2) rotate(-12deg); opacity: 1; }
+  30% { transform: scale(.95) rotate(-12deg); }
+  70% { opacity: 1; }
+  100% { transform: scale(1.1) translateY(-60px) rotate(-12deg); opacity: 0; }
+}
+.reel-swipe { animation: reel-swipe 1.6s ease-in-out infinite; }
+@keyframes reel-swipe { 0%, 100% { transform: translateY(14px); opacity: .4; } 50% { transform: translateY(-14px); opacity: 1; } }
