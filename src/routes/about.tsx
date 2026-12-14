@@ -1,45 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MessageCircle, Compass, User, Feather, ArrowRight, Sparkles, Droplet, Smile, Check, ShieldCheck, Sun, Stethoscope } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Reveal } from "../components/motion";
 
-function Reveal({
-  children,
-  className = "",
-  delay = 0
-}: {
-  children: ReactNode,
-  className?: string,
-  delay?: number
-}) {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) {
-        setIsVisible(true);
-        observer.disconnect();
-      }
-    });
-
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-        transition: `all 700ms ease-out ${delay}ms`
-      }}
-    >
-      {children}
-    </div>
-  );
-}
 
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [

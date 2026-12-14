@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Search, X, SlidersHorizontal, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Reveal } from "../components/motion";
 
 export const Route = createFileRoute("/services/")({
   validateSearch: (search: Record<string, unknown>): { category?: string } => {
@@ -18,44 +19,6 @@ export const Route = createFileRoute("/services/")({
   component: ServicesPage,
 });
 
-function Reveal({
-  children,
-  className = "",
-  delay = 0
-}: {
-  children: ReactNode,
-  className?: string,
-  delay?: number
-}) {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) {
-        setIsVisible(true);
-        observer.disconnect();
-      }
-    });
-
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-        transition: `all 700ms ease-out ${delay}ms`
-      }}
-    >
-      {children}
-    </div>
-  );
-}
 
 function Dropdown({ options, selected, onSelect, placeholder, className = "" }: any) {
   const [open, setOpen] = useState(false);

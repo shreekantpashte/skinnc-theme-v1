@@ -6,6 +6,7 @@ import {
   Scripts,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
@@ -67,6 +68,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Desktop navigation classes
   const navLinkBase = "group relative flex flex-col items-center text-[0.68rem] uppercase tracking-[0.16em] text-[#3E3028] transition-colors duration-300 hover:text-[#66574D]";
@@ -77,8 +85,10 @@ function SiteHeader() {
   const mobLinkBase = "group relative flex flex-col items-center text-[0.8rem] uppercase tracking-[0.14em] text-[#3E3028] transition-transform duration-300 hover:-translate-y-[2px]";
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#F3EEE6] border-b border-[#D5CCBF]/40 shadow-[0_4px_20px_rgba(62,48,40,0.03)] transition-all">
-      <div className="w-full md:w-[calc(100%-64px)] max-w-[1400px] mx-auto px-6 md:px-0 h-[76px] md:h-[84px] flex items-center justify-between">
+    <header className={`sticky top-0 z-50 w-full border-b transition-all duration-500 ${scrolled ? "bg-[#F3EEE6]/80 backdrop-blur-xl border-[#D5CCBF]/60 shadow-[0_8px_30px_rgba(62,48,40,0.08)]" : "bg-[#F3EEE6] border-[#D5CCBF]/40"}`}>
+      {/* Reading progress (CSS scroll timeline; hidden where unsupported) */}
+      <span aria-hidden="true" className="scroll-progress absolute left-0 right-0 bottom-[-1px] h-[2px] bg-gradient-to-r from-[#A49688] via-[#8A6E58] to-[#3E3028] scale-x-0" />
+      <div className={`w-full md:w-[calc(100%-64px)] max-w-[1400px] mx-auto px-6 md:px-0 flex items-center justify-between transition-[height] duration-500 ${scrolled ? "h-[68px] md:h-[72px]" : "h-[76px] md:h-[84px]"}`}>
 
         {/* LEFT: Brand */}
         <div className="flex-1 flex justify-start">
@@ -88,7 +98,7 @@ function SiteHeader() {
         </div>
 
         {/* CENTER: Desktop Navigation */}
-        <nav className="hidden md:flex flex-none items-center justify-center gap-8 lg:gap-10" aria-label="Main navigation">
+        <nav className="hidden md:flex flex-none items-center justify-center gap-6 lg:gap-10" aria-label="Main navigation">
           <Link to="/" activeProps={{ className: "is-active" }} className={navLinkBase} activeOptions={{ exact: true }}>
             <span className={navTextBase}>Home</span><span className={navLineBase}></span>
           </Link>
@@ -105,8 +115,8 @@ function SiteHeader() {
 
         {/* RIGHT: Desktop Actions */}
         <div className="hidden md:flex flex-1 items-center justify-end gap-6 lg:gap-8">
-          <a href="https://wa.me/919112241419" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center border border-[#BDB1A4] text-[#3E3028] px-5 py-[0.68rem] text-[0.62rem] uppercase tracking-[0.16em] font-semibold hover:bg-[#3E3028] hover:text-[#F9F6F0] hover:border-[#3E3028] transition-all duration-300">WhatsApp Us</a>
-          <a href="/contact#consultation-form" className="flex items-center justify-center bg-[#3E3028] text-[#F9F6F0] px-7 xl:px-8 py-[0.85rem] text-[0.65rem] uppercase tracking-[0.14em] font-medium hover:-translate-y-[2px] transition-all duration-300 hover:shadow-[0_4px_12px_rgba(62,48,40,0.15)]">
+          <a href="https://wa.me/919112241419" target="_blank" rel="noreferrer" className="hidden lg:inline-flex items-center justify-center border border-[#BDB1A4] text-[#3E3028] px-5 py-[0.68rem] text-[0.62rem] uppercase tracking-[0.16em] font-semibold hover:bg-[#3E3028] hover:text-[#F9F6F0] hover:border-[#3E3028] transition-all duration-300">WhatsApp Us</a>
+          <a href="/contact#consultation-form" className="shine whitespace-nowrap flex items-center justify-center bg-[#3E3028] text-[#F9F6F0] px-5 lg:px-7 xl:px-8 py-[0.85rem] text-[0.65rem] uppercase tracking-[0.14em] font-medium hover:-translate-y-[2px] transition-all duration-300 hover:shadow-[0_4px_12px_rgba(62,48,40,0.15)]">
              Book Consultation
           </a>
         </div>
@@ -277,11 +287,37 @@ function SiteFooter() {
   );
 }
 
+function WhatsAppFab() {
+  return (
+    <a
+      href="https://wa.me/919112241419?text=Hello%20Skinn%C4%86%20Aesthetics%20Clinic%2C%20I%20would%20like%20to%20book%20a%20consultation."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with SkinnĆ Aesthetics Clinic on WhatsApp"
+      className="group fixed bottom-5 right-5 md:bottom-8 md:right-8 z-[60] flex items-center gap-3"
+    >
+      <span className="hidden md:block pointer-events-none translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 bg-[#F9F6F0] text-[#3E3028] text-[0.65rem] uppercase tracking-[0.14em] px-4 py-2 shadow-lg border border-[#D5CCBF]/60">
+        Chat with us
+      </span>
+      <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition-transform duration-300 group-hover:scale-110">
+        <span aria-hidden="true" className="ping-soft absolute inset-0 rounded-full bg-[#25D366]" />
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="relative h-7 w-7" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 1 1 8 4.42m8.02-17.45A11.27 11.27 0 0 0 12.04.75C5.8.75.72 5.83.72 12.07c0 2 .52 3.94 1.5 5.65L.62 23.6l6.02-1.58a11.3 11.3 0 0 0 5.4 1.38h.01c6.24 0 11.32-5.08 11.32-11.32 0-3.03-1.18-5.87-3.31-8.01"/></svg>
+      </span>
+    </a>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="site-shell"><SiteHeader /><Outlet /><SiteFooter /></div>
+      <div className="site-shell">
+        <SiteHeader />
+        <div key={pathname} className="page-enter flex-1 flex flex-col"><Outlet /></div>
+        <SiteFooter />
+        <WhatsAppFab />
+      </div>
     </QueryClientProvider>
   );
 }
