@@ -347,9 +347,9 @@ function HomePage() {
                   <div className="grid grid-rows-[1fr] lg:grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-500">
                     <p className="overflow-hidden max-w-sm text-[#EDE6DC] text-[0.95rem] leading-[1.6] lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-500 delay-150">{f.text}</p>
                   </div>
-                  <div className="mt-5 inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.16em]">
-                    Explore Treatment <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#F9F6F0]/35 bg-[#F9F6F0]/10 backdrop-blur-sm px-4 py-2 text-[0.82rem] font-medium transition-all duration-300 group-hover:bg-[#F9F6F0] group-hover:text-[#3E3028] group-hover:border-[#F9F6F0]">
+                    Explore <ArrowUpRight className="w-4 h-4" />
+                  </span>
                 </div>
               </Link>
             ))}
@@ -458,20 +458,20 @@ function HomePage() {
               </article>
             ))}
           </div>
-          <div className="mt-8 flex items-center justify-center gap-3">
-            {([[-1, ArrowLeft, "Previous reviews"], [1, ArrowRight, "Next reviews"]] as const).map(([dir, Icon, label]) => (
-              <button key={label} type="button" onClick={() => scrollReviews(dir)} aria-label={label} className="flex h-12 w-12 items-center justify-center rounded-full border border-[#3E3028]/25 text-[#3E3028] transition-all duration-300 hover:bg-[#3E3028] hover:text-[#F9F6F0] hover:border-[#3E3028]">
-                <Icon className="w-5 h-5" />
-              </button>
-            ))}
+          <div className="mt-8 flex items-center justify-between gap-4">
+            <a href={GOOGLE_REVIEWS} target="_blank" rel="noopener noreferrer" className={btnOutline}>
+              Read All Reviews on Google <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <div className="flex items-center gap-3">
+              {([[-1, ArrowLeft, "Previous reviews"], [1, ArrowRight, "Next reviews"]] as const).map(([dir, Icon, label]) => (
+                <button key={label} type="button" onClick={() => scrollReviews(dir)} aria-label={label} className="flex h-12 w-12 items-center justify-center rounded-full border border-[#3E3028]/25 text-[#3E3028] transition-all duration-300 hover:bg-[#3E3028] hover:text-[#F9F6F0] hover:border-[#3E3028]">
+                  <Icon className="w-5 h-5" />
+                </button>
+              ))}
+          </div>
           </div>
         </div>
 
-        <div className="mt-10 text-center px-6">
-          <a href={GOOGLE_REVIEWS} target="_blank" rel="noopener noreferrer" className={btnOutline}>
-            Read All Reviews on Google <ArrowUpRight className="w-4 h-4" />
-          </a>
-        </div>
       </section>
 
       {/* ───────── INSTAGRAM ───────── */}

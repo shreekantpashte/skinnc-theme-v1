@@ -224,9 +224,9 @@ function ServicesPage() {
   const handleSetFilter = (newCategory: string) => {
     setFilter(newCategory);
     if (newCategory === "ALL") {
-      navigate({ search: {} });
+      navigate({ search: {}, resetScroll: false });
     } else {
-      navigate({ search: { category: slugify(newCategory) } });
+      navigate({ search: { category: slugify(newCategory) }, resetScroll: false });
     }
   };
 
@@ -270,7 +270,7 @@ function ServicesPage() {
       />
 
       {/* 2 & 3. PREMIUM SERVICE FILTER */}
-      <section className="py-3 md:py-4 sticky top-[76px] z-30 bg-[linear-gradient(to_bottom,#F3ECE3_78%,rgba(243,236,227,0))] pb-6 md:pb-8">
+      <section className="py-3 md:py-4 sticky top-[76px] [html[data-header=hidden]_&]:top-0 transition-[top] duration-500 z-30 bg-[linear-gradient(to_bottom,#F3ECE3_78%,rgba(243,236,227,0))] pb-6 md:pb-8">
         <div className="mx-auto max-w-[1400px] px-6 md:px-12 flex flex-col gap-4">
 
           {/* Premium Filter Toolbar */}
@@ -412,7 +412,7 @@ function ServicesPage() {
                   <Reveal key={t.id} delay={(i % 3) * 75}>
                     <Link
                       to="/services/$serviceSlug" params={{ serviceSlug: slugify(t.name) }}
-                      className="group flex flex-col glass bg-white/70 p-2.5 rounded-[1.25rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-[#A49688] hover:shadow-[0_30px_60px_rgba(62,48,40,0.14)] h-full"
+                      className="group flex flex-col glass bg-white/70 p-2.5 rounded-[1.25rem] overflow-hidden transition-all duration-500 shadow-[0_2px_8px_rgba(62,48,40,0.04)] hover:-translate-y-3 hover:bg-white hover:shadow-[0_40px_70px_-24px_rgba(62,48,40,0.35),0_12px_24px_-12px_rgba(62,48,40,0.15)] h-full"
                     >
                       <div className="relative aspect-[4/3] bg-[#E8E1D7] overflow-hidden rounded-[1rem]">
                         <span className="absolute top-4 left-4 z-10 rounded-full bg-[#F9F6F0]/90 backdrop-blur px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.16em] text-[#3E3028]">{t.category}</span>

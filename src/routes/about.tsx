@@ -118,7 +118,7 @@ function AboutPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {philosophy.map(({ icon: Icon, title, text }, i) => (
-              <Reveal key={title} delay={i * 100} className={i % 2 ? "lg:translate-y-10" : ""}>
+              <Reveal key={title} delay={i * 100} className="h-full">
                 <div className="group relative h-full overflow-hidden glass bg-white/65 rounded-[1rem] p-8 flex flex-col cursor-default transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_rgba(62,48,40,0.15)]">
                   {/* dark fill rises from the bottom on hover */}
                   <span aria-hidden="true" className="absolute inset-0 bg-[#3E3028] origin-bottom scale-y-0 transition-transform duration-500 ease-out group-hover:scale-y-100" />
@@ -160,7 +160,7 @@ function AboutPage() {
                   <div className="absolute inset-x-0 bottom-0 p-7 lg:p-8 text-[#F9F6F0]">
                     <h3 className="font-serif text-[1.6rem] lg:text-[1.85rem] leading-tight mb-3">{f.title}</h3>
                     <p className="text-[#EDE6DC] text-[0.93rem] leading-[1.6] max-w-md">{f.text}</p>
-                    <span className="mt-5 inline-block text-[0.65rem] uppercase tracking-[0.16em] border-b border-[#F9F6F0]/40 pb-1 transition-colors group-hover:border-[#F9F6F0]">Explore {f.title}</span>
+                    <span className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#F9F6F0]/35 bg-[#F9F6F0]/10 backdrop-blur-sm px-4 py-2 text-[0.82rem] font-medium transition-all duration-300 group-hover:bg-[#F9F6F0] group-hover:text-[#3E3028] group-hover:border-[#F9F6F0]">Explore <ArrowUpRight className="w-4 h-4" /></span>
                   </div>
                 </Link>
               </Reveal>

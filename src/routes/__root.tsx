@@ -69,8 +69,20 @@ function RootShell({ children }: { children: ReactNode }) {
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // hide while scrolling down past the hero, show again on any scroll up
+      if (Math.abs(y - lastY) > 6) {
+        const hide = y > lastY && y > 400;
+        setHidden(hide);
+        document.documentElement.dataset["header"] = hide ? "hidden" : "shown";
+        lastY = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -85,10 +97,10 @@ function SiteHeader() {
   const mobLinkBase = "group relative flex flex-col items-center rounded-full px-6 py-2 text-[1.15rem] text-[#3E3028] [&.is-active]:bg-white/80 transition-transform duration-300 hover:-translate-y-[2px]";
 
   return (
-    <header className="sticky top-0 z-50 w-full px-3 md:px-5 pt-3">
+    <header className={`sticky top-0 z-50 w-full px-3 md:px-5 pt-3 transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] ${hidden && !menuOpen ? "-translate-y-[120%]" : "translate-y-0"}`}>
       {/* Reading progress (CSS scroll timeline; hidden where unsupported) */}
       <span aria-hidden="true" className="scroll-progress absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-[#A49688] via-[#8A6E58] to-[#3E3028] scale-x-0" />
-      <div className={`glass mx-auto max-w-[1400px] rounded-2xl pl-5 pr-2 md:pl-7 flex items-center justify-between h-[64px] transition-all duration-500 ${scrolled ? "shadow-[0_12px_40px_rgba(62,48,40,0.12)] bg-white/70" : "shadow-[0_4px_20px_rgba(62,48,40,0.05)]"}`}>
+      <div className={`glass mx-auto max-w-[1400px] rounded-2xl pl-5 pr-2 md:pl-7 flex items-center justify-between h-[64px] transition-all duration-500 ${scrolled ? "bg-[#F9F6F0]/95 border-[#E4DBCF] shadow-[0_12px_40px_rgba(62,48,40,0.14)]" : "shadow-[0_4px_20px_rgba(62,48,40,0.05)]"}`}>
 
         {/* LEFT: Brand */}
         <div className="flex-1 flex justify-start">
