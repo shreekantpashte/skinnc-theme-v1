@@ -88,7 +88,7 @@ function SiteHeader() {
     <header className="sticky top-0 z-50 w-full px-3 md:px-5 pt-3">
       {/* Reading progress (CSS scroll timeline; hidden where unsupported) */}
       <span aria-hidden="true" className="scroll-progress absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-[#A49688] via-[#8A6E58] to-[#3E3028] scale-x-0" />
-      <div className={`glass mx-auto max-w-[1400px] rounded-full pl-5 pr-2 md:pl-7 flex items-center justify-between h-[64px] transition-all duration-500 ${scrolled ? "shadow-[0_12px_40px_rgba(62,48,40,0.12)] bg-white/70" : "shadow-[0_4px_20px_rgba(62,48,40,0.05)]"}`}>
+      <div className={`glass mx-auto max-w-[1400px] rounded-2xl pl-5 pr-2 md:pl-7 flex items-center justify-between h-[64px] transition-all duration-500 ${scrolled ? "shadow-[0_12px_40px_rgba(62,48,40,0.12)] bg-white/70" : "shadow-[0_4px_20px_rgba(62,48,40,0.05)]"}`}>
 
         {/* LEFT: Brand */}
         <div className="flex-1 flex justify-start">
@@ -135,7 +135,7 @@ function SiteHeader() {
       </div>
 
       {/* MOBILE MENU OVERLAY */}
-      <div className={`glass fixed left-3 right-3 top-[84px] bottom-3 rounded-[2rem] bg-white/80 z-40 flex flex-col items-center pt-12 gap-8 transition-all duration-500 md:hidden ${menuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"}`}>
+      <div className={`glass fixed left-3 right-3 top-[84px] bottom-3 rounded-[1.25rem] bg-white/80 z-40 flex flex-col items-center pt-12 gap-8 transition-all duration-500 md:hidden ${menuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"}`}>
         <nav className="flex flex-col items-center gap-3" aria-label="Mobile navigation" onClick={() => setMenuOpen(false)}>
           <Link to="/" activeProps={{ className: "is-active" }} className={mobLinkBase} activeOptions={{ exact: true }}>
             <span className={navTextBase}>Home</span><span className={navLineBase}></span>
@@ -169,7 +169,7 @@ function SiteFooter() {
   const fLineBase = "absolute -bottom-1 left-0 h-[1px] bg-[#F9F6F0]/50 w-0 group-hover:w-full transition-all duration-300";
 
   return (
-    <footer className="mx-3 md:mx-5 mb-3 rounded-[2rem] md:rounded-[2.5rem] bg-[#3E3028] pt-[72px] pb-[72px] md:pt-[96px] md:pb-[80px] px-6 md:px-0 mt-auto">
+    <footer className="relative overflow-hidden mx-3 md:mx-5 mb-3 rounded-[1.25rem] md:rounded-[1.5rem] bg-[#3E3028] pt-[72px] md:pt-[96px] px-6 md:px-0 mt-auto">
       <div className="w-full md:w-[calc(100%-64px)] max-w-[1400px] mx-auto">
 
         {/* Main Footer Content */}
@@ -282,6 +282,10 @@ function SiteFooter() {
           </div>
         </div>
 
+      </div>
+      {/* Brand watermark */}
+      <div aria-hidden="true" className="pointer-events-none select-none mt-10 md:mt-14 -mb-[3.5vw] text-center font-serif font-semibold leading-[0.8] tracking-[-0.05em] text-[26vw] md:text-[22vw] text-transparent bg-clip-text bg-gradient-to-b from-[#F9F6F0]/[0.12] to-[#F9F6F0]/0">
+        SkinnĆ
       </div>
     </footer>
   );

@@ -274,7 +274,7 @@ function ServicesPage() {
         <div className="mx-auto max-w-[1400px] px-6 md:px-12 flex flex-col gap-4">
 
           {/* Premium Filter Toolbar */}
-          <div className="glass bg-white/75 rounded-[1.5rem] md:rounded-full overflow-visible shadow-[0_12px_40px_rgba(62,48,40,0.1)] focus-within:border-[#3E3028] focus-within:shadow-[0_8px_24px_rgba(62,48,40,0.1)] flex flex-col md:flex-row items-stretch md:items-center justify-between min-h-[56px] relative z-20 transition-all">
+          <div className="glass bg-white/75 rounded-2xl overflow-visible shadow-[0_12px_40px_rgba(62,48,40,0.1)] focus-within:border-[#3E3028] focus-within:shadow-[0_8px_24px_rgba(62,48,40,0.1)] flex flex-col md:flex-row items-stretch md:items-center justify-between min-h-[56px] relative z-20 transition-all">
 
             {/* Desktop Left: Search */}
             <div className="relative flex-[1] min-w-[280px] h-[56px] flex items-center border-b md:border-b-0 md:border-r border-[#d8cec0]">
@@ -412,9 +412,9 @@ function ServicesPage() {
                   <Reveal key={t.id} delay={(i % 3) * 75}>
                     <Link
                       to="/services/$serviceSlug" params={{ serviceSlug: slugify(t.name) }}
-                      className="group flex flex-col glass bg-white/70 p-2.5 rounded-[2rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-[#A49688] hover:shadow-[0_30px_60px_rgba(62,48,40,0.14)] h-full"
+                      className="group flex flex-col glass bg-white/70 p-2.5 rounded-[1.25rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-[#A49688] hover:shadow-[0_30px_60px_rgba(62,48,40,0.14)] h-full"
                     >
-                      <div className="relative aspect-[4/3] bg-[#E8E1D7] overflow-hidden rounded-[1.75rem]">
+                      <div className="relative aspect-[4/3] bg-[#E8E1D7] overflow-hidden rounded-[1rem]">
                         <span className="absolute top-4 left-4 z-10 rounded-full bg-[#F9F6F0]/90 backdrop-blur px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.16em] text-[#3E3028]">{t.category}</span>
                         <span className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#F9F6F0]/90 text-[#3E3028] opacity-0 -translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"><ArrowUpRight className="w-4 h-4" /></span>
                         {treatmentImages[slugify(t.name)] ? (
@@ -456,7 +456,7 @@ function ServicesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 lg:gap-8">
             {concernJourneys.map((journey, i) => (
-              <Reveal key={i} delay={(i % 2) * 100} className="glass bg-white/55 rounded-[1.75rem] p-6 md:p-8 flex flex-col h-full transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_50px_rgba(62,48,40,0.1)]">
+              <Reveal key={i} delay={(i % 2) * 100} className="glass bg-white/55 rounded-[1rem] p-6 md:p-8 flex flex-col h-full transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_50px_rgba(62,48,40,0.1)]">
                 <h3 className="font-serif text-xl md:text-2xl text-[#3E3028] mb-6 border-b border-[#D5CCBF] pb-4">
                   {journey.concern}
                 </h3>

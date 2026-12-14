@@ -26,7 +26,7 @@ export function Eyebrow({ children, center = false, light = false }: { children:
 /** Inner-page hero: photo (or dark glow when no image) with slow zoom, scroll parallax and word-by-word title. */
 export function PageHero({ image, eyebrow, title, subtitle, children }: { image?: string; eyebrow: string; title: string; subtitle: string; children?: ReactNode }) {
   return (
-    <main className={`relative isolate overflow-hidden flex items-center mx-3 md:mx-5 mt-3 rounded-[2rem] md:rounded-[2.5rem] min-h-[58vh] md:min-h-[64vh] ${image ? "bg-[#1A1512]" : "bg-[#3E3028]"}`}>
+    <main className={`relative isolate overflow-hidden flex items-center mx-3 md:mx-5 mt-3 rounded-[1.25rem] md:rounded-[1.5rem] min-h-[58vh] md:min-h-[64vh] ${image ? "bg-[#1A1512]" : "bg-[#3E3028]"}`}>
       {image ? (
         <div aria-hidden="true" className="absolute inset-0 -z-10 hero-parallax">
           <img src={image} alt="" fetchPriority="high" className="w-full h-full object-cover kenburns" />
@@ -39,7 +39,7 @@ export function PageHero({ image, eyebrow, title, subtitle, children }: { image?
         </div>
       )}
       <div className="hero-content-out relative w-full max-w-[90rem] mx-auto px-4 md:px-12 py-16 md:py-24 flex justify-center">
-        <div className="glass-dark bg-[#3E3028]/45 shadow-[0_30px_80px_rgba(0,0,0,0.25)] w-full max-w-3xl rounded-[1.75rem] md:rounded-[2rem] px-6 py-10 md:px-14 md:py-14 text-center flex flex-col items-center">
+        <div className="glass-dark bg-[#3E3028]/45 shadow-[0_30px_80px_rgba(0,0,0,0.25)] w-full max-w-3xl rounded-[1rem] md:rounded-[1.25rem] px-6 py-10 md:px-14 md:py-14 text-center flex flex-col items-center">
         <div className="fade-up"><Eyebrow center light>{eyebrow}</Eyebrow></div>
         <h1 className="font-serif font-normal tracking-tight text-[#F9F6F0] text-[2.5rem] md:text-[3.5rem] lg:text-[4.25rem] leading-[1.05] mb-6">
           <SplitWords text={title} delay={150} />
@@ -56,7 +56,7 @@ export function PageHero({ image, eyebrow, title, subtitle, children }: { image?
 /** Closing dark call-to-action band with drifting glow. */
 export function CtaBand({ eyebrow, title, accent, text, children }: { eyebrow: string; title: string; accent?: string; text: string; children: ReactNode }) {
   return (
-    <section className="relative mx-3 md:mx-5 mb-3 rounded-[2rem] md:rounded-[2.5rem] bg-[#3E3028] py-24 md:py-32 px-6 md:px-12 overflow-hidden">
+    <section className="relative mx-3 md:mx-5 mb-3 rounded-[1.25rem] md:rounded-[1.5rem] bg-[#3E3028] py-24 md:py-32 px-6 md:px-12 overflow-hidden">
       <div aria-hidden="true" className="blob w-[30rem] h-[30rem] bg-[#D9BFA0]/30 -left-20 -top-20" />
       <div aria-hidden="true" className="blob w-[26rem] h-[26rem] bg-[#8A6E58]/40 -right-10 -bottom-24" style={{ animationDelay: "-9s" }} />
       <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">

@@ -119,7 +119,7 @@ function ContactPage() {
                 href={href}
                 target={href.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noopener noreferrer"
-                className="group flex h-full flex-row sm:flex-col items-center sm:items-stretch gap-4 sm:gap-5 bg-white rounded-[1.75rem] p-5 md:p-7 shadow-[0_20px_50px_rgba(62,48,40,0.1)] transition-all duration-500 hover:-translate-y-1.5 hover:bg-[#3E3028] hover:border-[#3E3028]"
+                className="group flex h-full flex-row sm:flex-col items-center sm:items-stretch gap-4 sm:gap-5 bg-white rounded-[1rem] p-5 md:p-7 shadow-[0_20px_50px_rgba(62,48,40,0.1)] transition-all duration-500 hover:-translate-y-1.5 hover:bg-[#3E3028] hover:border-[#3E3028]"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3EEE6] text-[#8A6E58] transition-colors duration-500 group-hover:bg-[#F9F6F0]/10 group-hover:text-[#D9BFA0]"><Icon className="w-5 h-5" strokeWidth={1.5} /></span>
@@ -147,17 +147,17 @@ function ContactPage() {
             </div>
 
             <Reveal delay={300} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="glass rounded-3xl p-6">
+              <div className="glass rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-3"><MapPin className="w-4 h-4 text-[#A49688]" /><h3 className="text-[0.65rem] uppercase tracking-[0.16em] text-[#A49688] font-medium">Address</h3></div>
                 <p className="text-[#3E3028] text-[0.95rem] leading-[1.65]">Shop No. 101, 102, 1st Floor,<br />L Axis, Moshi Pradhikaran,<br />Spine Road, Moshi,<br />Maharashtra 411070</p>
               </div>
-              <div className="glass rounded-3xl p-6">
+              <div className="glass rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-3"><Clock className="w-4 h-4 text-[#A49688]" /><h3 className="text-[0.65rem] uppercase tracking-[0.16em] text-[#A49688] font-medium">Opening Hours</h3></div>
                 <p className="text-[#3E3028] text-[0.95rem] leading-[1.65]">Monday – Sunday<br />11:00 AM – 8:00 PM</p>
               </div>
             </Reveal>
 
-            <Reveal delay={400} className="relative overflow-hidden rounded-[1.75rem] bg-[#3E3028] p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <Reveal delay={400} className="relative overflow-hidden rounded-[1rem] bg-[#3E3028] p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="relative">
                 <h3 className="font-serif text-[1.35rem] text-[#F9F6F0] mb-1">Prefer WhatsApp?</h3>
                 <p className="text-[#D5CCBF] text-[0.95rem]">Chat with us directly for instant support.</p>
@@ -166,7 +166,7 @@ function ContactPage() {
             </Reveal>
           </div>
 
-          <Reveal delay={150} className="w-full glass bg-white/75 rounded-[2rem] p-7 md:p-12 shadow-[0_30px_80px_rgba(62,48,40,0.08)]">
+          <Reveal delay={150} className="w-full glass bg-white/75 rounded-[1.25rem] p-7 md:p-12 shadow-[0_30px_80px_rgba(62,48,40,0.08)]">
             {submitted ? (
               <div className="fade-up py-16 flex flex-col items-center justify-center text-center">
                 <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#F3EEE6] mb-6"><CheckCircle2 className="w-10 h-10 text-[#3E3028] stroke-[1.5]" /></span>
@@ -281,7 +281,7 @@ function ContactPage() {
 
       {/* LOCATION */}
       <section className="relative px-3 md:px-5">
-        <Reveal variant="clip" className="relative h-[28rem] md:h-[34rem] w-full overflow-hidden rounded-[2rem]">
+        <Reveal variant="clip" className="relative h-[28rem] md:h-[34rem] w-full overflow-hidden rounded-[1.25rem]">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.603373268846!2d73.84070667527623!3d18.64839691456216!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c7d6cdae493d%3A0x798b520976fa537f!2sSkinn%20C%20Aesthetics%20Clinic!5e0!3m2!1sen!2sus!4v1714457723467!5m2!1sen!2sus"
             className="absolute inset-0 w-full h-full border-0 grayscale-[70%] sepia-[20%] hover:grayscale-0 hover:sepia-0 transition-[filter] duration-700"
@@ -292,7 +292,7 @@ function ContactPage() {
           />
         </Reveal>
         <div className="relative md:absolute md:left-12 lg:left-[max(3rem,calc((100%-1400px)/2+3rem))] md:top-1/2 md:-translate-y-1/2 px-6 md:px-0 -mt-10 md:mt-0 pb-16 md:pb-0">
-          <Reveal delay={300} className="glass bg-white/80 rounded-[1.75rem] p-8 md:p-10 max-w-sm shadow-[0_30px_80px_rgba(62,48,40,0.2)]">
+          <Reveal delay={300} className="glass bg-white/80 rounded-[1rem] p-8 md:p-10 max-w-sm shadow-[0_30px_80px_rgba(62,48,40,0.2)]">
             <Eyebrow>Clinic Location</Eyebrow>
             <h2 className="font-serif text-[1.9rem] text-[#3E3028] mb-4 leading-tight">Visit SkinnĆ</h2>
             <p className="text-[#66574D] text-[0.98rem] leading-[1.7] mb-8">Shop No. 101, 102, 1st Floor, L Axis, Moshi Pradhikaran, Spine Road, Moshi, Maharashtra 411070</p>

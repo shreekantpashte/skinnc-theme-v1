@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { CountUp, Reveal, SplitWords } from "../components/motion";
 import { CtaBand, Eyebrow, MAPS, WA, WA_BOOK, btnDark, btnGhostLight, btnLight, btnOutline, h2Class as h2 } from "../components/site";
 
@@ -77,7 +77,19 @@ function HomePage() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [selectedInstagramVideo, setSelectedInstagramVideo] = useState<number | null>(null);
   const [videoPaused, setVideoPaused] = useState(false);
+  const [videoMuted, setVideoMuted] = useState(true);
+  const [videoProgress, setVideoProgress] = useState(0);
   const approachVideo = useRef<HTMLVideoElement>(null);
+  const reviewTrack = useRef<HTMLDivElement>(null);
+  const scrollReviews = (dir: 1 | -1) => {
+    const el = reviewTrack.current;
+    if (!el) return;
+    const cards = [...el.children] as HTMLElement[];
+    // Jump to the next/previous card's exact start so cards never sit half-cut
+    const i = cards.findIndex((c) => c.offsetLeft >= el.scrollLeft - 4);
+    const next = cards[Math.min(Math.max(i + dir, 0), cards.length - 1)];
+    if (next) el.scrollTo({ left: next.offsetLeft, behavior: "smooth" });
+  };
 
   // Restart the timer whenever the slide changes (also after a manual pick)
   useEffect(() => {
@@ -97,6 +109,12 @@ function HomePage() {
     if (!v) return;
     if (v.paused) { v.play(); setVideoPaused(false); } else { v.pause(); setVideoPaused(true); }
   };
+  const toggleApproachSound = () => {
+    const v = approachVideo.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setVideoMuted(v.muted);
+  };
 
   const slide = slides[currentSlide]!;
   const isDark = slide.theme === "dark";
@@ -112,7 +130,7 @@ function HomePage() {
   return (
     <main>
       {/* ───────── HERO ───────── */}
-      <section className="relative mx-3 md:mx-5 rounded-[2rem] md:rounded-[2.5rem] mt-3 min-h-[88svh] md:min-h-[calc(100svh-100px)] flex flex-col justify-center overflow-hidden bg-[#1A1512]">
+      <section className="relative mx-3 md:mx-5 rounded-[1.25rem] md:rounded-[1.5rem] mt-3 min-h-[88svh] md:min-h-[calc(100svh-100px)] flex flex-col justify-center overflow-hidden bg-[#1A1512]">
         <div className="absolute inset-0 z-0 hero-parallax">
           {slides.map((s, index) => (
             <div key={s.src} className={`absolute inset-0 transition-opacity duration-[1800ms] ease-in-out ${index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"}`}>
@@ -130,7 +148,7 @@ function HomePage() {
         </div>
 
         <div className="hero-content-out relative z-20 w-full max-w-[90rem] mx-auto px-6 md:px-12">
-          <div className={`max-w-xl md:max-w-2xl my-24 md:my-32 rounded-[1.75rem] md:rounded-[2rem] p-6 sm:p-8 md:p-12 transition-colors duration-700 ${isDark ? "glass-dark" : "glass"}`}>
+          <div className={`max-w-xl md:max-w-2xl my-24 md:my-32 rounded-[1rem] md:rounded-[1.25rem] p-6 sm:p-8 md:p-12 transition-colors duration-700 ${isDark ? "glass-dark" : "glass"}`}>
             <div key={`eb-${currentSlide}`} className="fade-up mb-6 md:mb-8">
               <span className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[0.85rem] font-medium ${isDark ? "bg-white/15 text-[#F9F6F0]" : "bg-white/80 text-[#66574D]"}`}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C9A27A]" />SkinnĆ Aesthetics Clinic · Moshi</span>
             </div>
@@ -151,22 +169,17 @@ function HomePage() {
                 <MessageCircle className="w-4 h-4" /> WhatsApp Us
               </a>
             </div>
+
+            <a href={GOOGLE_REVIEWS} target="_blank" rel="noopener noreferrer" className={`fade-up group mt-8 pt-6 flex items-center gap-4 border-t ${isDark ? "border-[#F9F6F0]/20" : "border-[#3E3028]/15"}`} style={{ animationDelay: "900ms" }}>
+              <span className={`font-serif text-[2.4rem] leading-none ${textPrimary}`}>5.0</span>
+              <span className="flex flex-col">
+                <Stars className="text-sm" />
+                <span className={`text-[0.8rem] mt-1 ${textSecondary}`}>Rated by our clients on Google</span>
+              </span>
+              <ArrowUpRight className={`ml-auto w-4 h-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${textPrimary}`} />
+            </a>
           </div>
         </div>
-
-        {/* Floating rating card */}
-        <a
-          href={GOOGLE_REVIEWS}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="float-y hidden lg:flex absolute z-20 right-16 top-16 items-center gap-4 rounded-3xl bg-[#F9F6F0]/15 backdrop-blur-xl border border-[#F9F6F0]/30 px-6 py-4 text-[#F9F6F0] shadow-[0_20px_50px_rgba(0,0,0,0.25)] hover:bg-[#F9F6F0]/25 transition-colors"
-        >
-          <span className="font-serif text-[2.6rem] leading-none">5.0</span>
-          <span className="flex flex-col">
-            <Stars className="text-sm" />
-            <span className="text-[0.6rem] uppercase tracking-[0.2em] mt-1 opacity-90">Google Rating</span>
-          </span>
-        </a>
 
         {/* Slide controls with live timer */}
         <div className="absolute bottom-8 md:bottom-12 left-0 right-0 z-20 px-6 md:px-12">
@@ -200,14 +213,14 @@ function HomePage() {
       </section>
 
       {/* ───────── TREATMENT MARQUEE ───────── */}
-      <div className="relative mx-3 md:mx-5 rounded-[2rem] md:rounded-[2.5rem] mt-3 bg-[#3E3028] text-[#EDE6DC] py-6 md:py-7 overflow-hidden marquee-fade marquee-reduce-scroll" aria-label="Treatments we offer">
-        <div className="marquee-track" style={{ ["--marquee-s" as string]: "45s" }}>
+      <div className="marquee-pause relative mx-3 md:mx-5 rounded-[1.25rem] md:rounded-[1.5rem] mt-3 bg-[#3E3028] text-[#EDE6DC] py-6 md:py-7 overflow-hidden" aria-label="Treatments we offer">
+        <div className="marquee-track marquee-always" style={{ ["--marquee-s" as string]: "50s" }}>
           {[0, 1].map((dup) => (
             <ul key={dup} aria-hidden={dup === 1} className="flex shrink-0 items-center">
-              {marqueeItems.map((m) => (
-                <li key={m} className="flex items-center font-serif text-[1.3rem] md:text-[1.7rem] font-light whitespace-nowrap px-6 md:px-10">
-                  {m}
-                  <span aria-hidden="true" className="ml-12 md:ml-20 text-[#A49688] text-base">✦</span>
+              {marqueeItems.map((m, i) => (
+                <li key={m} className="flex items-center whitespace-nowrap px-6 md:px-10">
+                  <span className={`font-serif text-[1.3rem] md:text-[1.7rem] transition-colors duration-300 hover:text-[#D9BFA0] ${i % 2 ? "text-outline" : ""}`}>{m}</span>
+                  <span aria-hidden="true" className="spin-slow ml-12 md:ml-20 text-[#D9BFA0] text-base">✦</span>
                 </li>
               ))}
             </ul>
@@ -251,11 +264,11 @@ function HomePage() {
           </div>
 
           <div className="w-full lg:w-[55%] relative">
-            <Reveal variant="clip" className="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[6/5] xl:aspect-[4/3] overflow-hidden rounded-[2rem]">
+            <Reveal variant="clip" className="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[6/5] xl:aspect-[4/3] overflow-hidden rounded-[1.25rem]">
               <img src="/images/about/about-story.png" alt="Inside SkinnĆ Aesthetics Clinic" loading="lazy" decoding="async" className="w-full h-full object-cover parallax-img" />
             </Reveal>
             <Reveal delay={600} className="absolute -bottom-8 left-4 md:-left-10 z-10">
-              <div className="float-y flex items-center gap-4 glass bg-white/75 rounded-3xl px-6 py-5 shadow-[0_24px_60px_rgba(62,48,40,0.15)]">
+              <div className="float-y flex items-center gap-4 glass bg-white/75 rounded-2xl px-6 py-5 shadow-[0_24px_60px_rgba(62,48,40,0.15)]">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#3E3028] text-[#F9F6F0]"><Clock className="w-5 h-5" /></span>
                 <span>
                   <span className="block text-[0.6rem] uppercase tracking-[0.2em] text-[#A49688]">Open Every Day</span>
@@ -282,8 +295,8 @@ function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {services.map((s, i) => (
-              <Reveal key={s.title} delay={i * 150} className={i === 1 ? "md:translate-y-12" : ""}>
-                <Link to="/services" search={{ category: s.category }} className="group relative block aspect-[3/4] overflow-hidden rounded-[2rem] bg-[#3E3028]">
+              <Reveal key={s.title} delay={i * 150}>
+                <Link to="/services" search={{ category: s.category }} className="group relative block aspect-[3/4] overflow-hidden rounded-[1.25rem] bg-[#3E3028]">
                   <img src={s.img} alt={`${s.title} treatments`} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1A1512]/90 via-[#1A1512]/25 to-transparent transition-opacity duration-500 md:opacity-80 group-hover:opacity-100" />
                   <span className="absolute top-6 left-6 text-[0.65rem] tracking-[0.25em] text-[#F9F6F0]/80">0{i + 1}</span>
@@ -317,13 +330,13 @@ function HomePage() {
             </Reveal>
           </div>
 
-          <Reveal delay={150} className="flex flex-col lg:flex-row gap-3 lg:h-[34rem]">
+          <Reveal delay={150} className="group/feat flex flex-col lg:flex-row gap-3 lg:h-[34rem]">
             {featured.map((f, i) => (
               <Link
                 key={f.slug}
                 to="/services/$serviceSlug"
                 params={{ serviceSlug: f.slug }}
-                className="group relative overflow-hidden rounded-[2rem] bg-[#3E3028] h-[22rem] lg:h-auto lg:flex-1 lg:hover:flex-[2.4] transition-[flex] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]"
+                className="group relative overflow-hidden rounded-[1.25rem] bg-[#3E3028] h-[22rem] lg:h-auto lg:flex-1 lg:hover:flex-[2.4] lg:group-hover/feat:blur-[3px] lg:group-hover/feat:opacity-50 lg:group-hover/feat:saturate-50 lg:hover:blur-none! lg:hover:opacity-100! lg:hover:saturate-100! transition-[flex,filter,opacity] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]"
               >
                 <img src={f.img} alt={f.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1A1512]/90 via-[#1A1512]/30 to-[#1A1512]/10" />
@@ -345,20 +358,34 @@ function HomePage() {
       </section>
 
       {/* ───────── OUR APPROACH (dark) ───────── */}
-      <section className="relative mx-3 md:mx-5 rounded-[2rem] md:rounded-[2.5rem] bg-[#3E3028] text-[#F9F6F0] py-24 md:py-36 px-6 md:px-12 overflow-clip">
+      <section className="relative mx-3 md:mx-5 rounded-[1.25rem] md:rounded-[1.5rem] bg-[#3E3028] text-[#F9F6F0] py-24 md:py-36 px-6 md:px-12 overflow-clip">
         <div aria-hidden="true" className="blob w-[34rem] h-[34rem] bg-[#8A6E58]/25 -right-40 top-10" />
         <div className="relative max-w-[90rem] mx-auto flex flex-col lg:flex-row items-start gap-16 lg:gap-24">
           <div className="w-full lg:w-[45%] lg:sticky lg:top-28">
-            <Reveal variant="clip" className="relative w-full aspect-[4/5] overflow-hidden rounded-[2rem]">
-              <video ref={approachVideo} src="/videos/approach-video.mp4" autoPlay muted loop playsInline aria-label="A look inside the clinic" className="absolute inset-0 w-full h-full object-cover" />
-              <button
-                type="button"
-                onClick={toggleApproachVideo}
-                aria-label={videoPaused ? "Play video" : "Pause video"}
-                className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#F9F6F0]/20 backdrop-blur-md border border-[#F9F6F0]/40 hover:bg-[#F9F6F0]/35 transition-colors"
-              >
-                {videoPaused ? <Play className="w-4 h-4 ml-0.5" /> : <Pause className="w-4 h-4" />}
-              </button>
+            <Reveal variant="clip" className="relative w-full aspect-[4/5] overflow-hidden rounded-[1.25rem]">
+              <video
+                ref={approachVideo}
+                src="/videos/approach-video.mp4"
+                autoPlay muted loop playsInline
+                aria-label="A look inside the clinic"
+                onTimeUpdate={(e) => { const v = e.currentTarget; if (v.duration) setVideoProgress((v.currentTime / v.duration) * 100); }}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-full bg-[#1A1512]/45 backdrop-blur-md border border-[#F9F6F0]/25 p-1.5 pr-4">
+                <button type="button" onClick={toggleApproachVideo} aria-label={videoPaused ? "Play video" : "Pause video"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F9F6F0] text-[#3E3028] hover:scale-105 transition-transform">
+                  {videoPaused ? <Play className="w-4 h-4 ml-0.5" fill="currentColor" /> : <Pause className="w-4 h-4" fill="currentColor" />}
+                </button>
+                <button type="button" onClick={toggleApproachSound} aria-label={videoMuted ? "Turn sound on" : "Mute"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#F9F6F0] hover:bg-[#F9F6F0]/15 transition-colors">
+                  {videoMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+                </button>
+                <input
+                  type="range" min={0} max={100} step={0.1} value={videoProgress}
+                  aria-label="Video position"
+                  onChange={(e) => { const v = approachVideo.current; const p = +e.target.value; setVideoProgress(p); if (v?.duration) v.currentTime = (p / 100) * v.duration; }}
+                  className="video-seek flex-1"
+                  style={{ ["--p" as string]: `${videoProgress}%` }}
+                />
+              </div>
             </Reveal>
           </div>
 
@@ -409,35 +436,38 @@ function HomePage() {
           </Reveal>
         </div>
 
-        <div className="marquee-pause marquee-fade marquee-reduce-scroll">
-          <div className="marquee-track" style={{ ["--marquee-s" as string]: "60s" }}>
-            {[0, 1].map((dup) => (
-              <div key={dup} aria-hidden={dup === 1} className="flex shrink-0 gap-6 pr-6">
-                {reviews.map((r) => (
-                  <article key={r.name} className="w-[85vw] sm:w-[26rem] shrink-0 glass bg-white/65 rounded-[2rem] p-8 lg:p-10 flex flex-col transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_rgba(62,48,40,0.12)]">
-                    <div className="flex items-center justify-between mb-6">
-                      <span className="font-serif text-[3.5rem] leading-[0.6] text-[#D5CCBF] h-8">“</span>
-                      <Stars className="text-sm" />
-                    </div>
-                    <p className="text-[#66574D] text-[0.98rem] leading-[1.75] mb-8 line-clamp-6 flex-grow">{r.text}</p>
-                    <div className="flex items-center gap-4 pt-6 border-t border-[#D5CCBF]/40">
-                      <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#D9BFA0] to-[#8A6E58] flex items-center justify-center text-white font-serif text-lg">{r.name.charAt(0)}</div>
-                      <div className="flex-grow">
-                        <h3 className="text-[#3E3028] font-semibold text-[0.92rem]">{r.name}</h3>
-                        <p className="text-[#A49688] text-[0.68rem] uppercase tracking-wider mt-0.5">{r.treatment} · {r.date}</p>
-                      </div>
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" tabIndex={dup ? -1 : 0} aria-label={`Read ${r.name}'s review on Google`} className="text-[#A49688] hover:text-[#3E3028] transition-colors">
-                        <ArrowUpRight className="w-5 h-5" />
-                      </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
+        <div className="max-w-[90rem] mx-auto px-6 md:px-12">
+          <div ref={reviewTrack} className="no-scrollbar relative flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4">
+            {reviews.map((r) => (
+              <article key={r.name} className="snap-start w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 glass bg-white/65 rounded-[1.25rem] p-8 lg:p-10 flex flex-col transition-shadow duration-500 hover:shadow-[0_30px_60px_rgba(62,48,40,0.12)]">
+                <div className="flex items-center justify-between mb-6">
+                  <span className="font-serif text-[3.5rem] leading-[0.6] text-[#D5CCBF] h-8">“</span>
+                  <Stars className="text-sm" />
+                </div>
+                <p className="text-[#66574D] text-[0.98rem] leading-[1.75] mb-8 line-clamp-6 flex-grow">{r.text}</p>
+                <div className="flex items-center gap-4 pt-6 border-t border-[#D5CCBF]/40">
+                  <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#D9BFA0] to-[#8A6E58] flex items-center justify-center text-white font-serif text-lg">{r.name.charAt(0)}</div>
+                  <div className="flex-grow">
+                    <h3 className="text-[#3E3028] font-semibold text-[0.92rem]">{r.name}</h3>
+                    <p className="text-[#A49688] text-[0.68rem] uppercase tracking-wider mt-0.5">{r.treatment} · {r.date}</p>
+                  </div>
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${r.name}'s review on Google`} className="text-[#A49688] hover:text-[#3E3028] transition-colors">
+                    <ArrowUpRight className="w-5 h-5" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 flex items-center justify-center gap-3">
+            {([[-1, ArrowLeft, "Previous reviews"], [1, ArrowRight, "Next reviews"]] as const).map(([dir, Icon, label]) => (
+              <button key={label} type="button" onClick={() => scrollReviews(dir)} aria-label={label} className="flex h-12 w-12 items-center justify-center rounded-full border border-[#3E3028]/25 text-[#3E3028] transition-all duration-300 hover:bg-[#3E3028] hover:text-[#F9F6F0] hover:border-[#3E3028]">
+                <Icon className="w-5 h-5" />
+              </button>
             ))}
           </div>
         </div>
 
-        <div className="mt-14 text-center px-6">
+        <div className="mt-10 text-center px-6">
           <a href={GOOGLE_REVIEWS} target="_blank" rel="noopener noreferrer" className={btnOutline}>
             Read All Reviews on Google <ArrowUpRight className="w-4 h-4" />
           </a>
@@ -455,13 +485,13 @@ function HomePage() {
 
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-5">
             {instagramVideos.map((video, index) => (
-              <Reveal key={video} delay={index * 100} className={`${index % 2 ? "md:translate-y-10" : ""} ${index === 4 ? "col-span-2 md:col-span-1" : ""}`}>
+              <Reveal key={video} delay={index * 100} className={index === 4 ? "col-span-2 md:col-span-1" : ""}>
                 <button
                   type="button"
                   onClick={() => setSelectedInstagramVideo(index)}
                   onMouseEnter={(e) => e.currentTarget.querySelector("video")?.play().catch(() => {})}
                   onMouseLeave={(e) => { const v = e.currentTarget.querySelector("video"); if (v) { v.pause(); v.currentTime = 0.1; } }}
-                  className={`group relative w-full overflow-hidden rounded-[1.75rem] bg-[#E2D8CB] text-left ${index === 4 ? "aspect-[16/10] md:aspect-[9/16]" : "aspect-[9/16]"}`}
+                  className={`group relative w-full overflow-hidden rounded-[1rem] bg-[#E2D8CB] text-left ${index === 4 ? "aspect-[16/10] md:aspect-[9/16]" : "aspect-[9/16]"} block`}
                   aria-label={`Play Instagram video ${index + 1}`}
                 >
                   {/* #t=0.1 makes browsers paint the first frame instead of a blank box */}
@@ -477,7 +507,7 @@ function HomePage() {
             ))}
           </div>
 
-          <div className="mt-20 md:mt-24 text-center">
+          <div className="mt-14 md:mt-16 text-center">
             <a href="https://www.instagram.com/skinnc_aesthetics/" target="_blank" rel="noopener noreferrer" className={btnOutline}>
               Visit Us on Instagram <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -524,7 +554,7 @@ function HomePage() {
                 { icon: MessageCircle, label: "WhatsApp", body: <a href={WA} target="_blank" rel="noopener noreferrer" className="hover:text-[#8A6E58] transition-colors">+91 91122 41419</a> },
                 { icon: Mail, label: "Email", body: <a href="mailto:connect@skinc.in" className="hover:text-[#8A6E58] transition-colors">connect@skinc.in</a> },
               ].map(({ icon: Icon, label, body }) => (
-                <div key={label} className="group glass rounded-3xl p-6 transition-colors duration-300 hover:bg-white">
+                <div key={label} className="group glass rounded-2xl p-6 transition-colors duration-300 hover:bg-white">
                   <div className="flex items-center gap-3 mb-3">
                     <Icon className="w-4 h-4 text-[#A49688] transition-transform duration-300 group-hover:scale-110 group-hover:text-[#3E3028]" />
                     <h3 className="text-[0.65rem] uppercase tracking-[0.16em] text-[#A49688] font-medium">{label}</h3>
@@ -544,7 +574,7 @@ function HomePage() {
             </Reveal>
           </div>
 
-          <Reveal variant="clip" delay={150} className="w-full lg:w-[55%] relative aspect-square sm:aspect-[4/3] lg:aspect-auto min-h-[400px] overflow-hidden rounded-[2rem]">
+          <Reveal variant="clip" delay={150} className="w-full lg:w-[55%] relative aspect-square sm:aspect-[4/3] lg:aspect-auto min-h-[400px] overflow-hidden rounded-[1.25rem]">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.603373268846!2d73.84070667527623!3d18.64839691456216!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c7d6cdae493d%3A0x798b520976fa537f!2sSkinn%20C%20Aesthetics%20Clinic!5e0!3m2!1sen!2sus!4v1714457723467!5m2!1sen!2sus"
               className="absolute inset-0 w-full h-full border-0 grayscale-[70%] sepia-[20%] hover:grayscale-0 hover:sepia-0 transition-[filter] duration-700"

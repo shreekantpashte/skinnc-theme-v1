@@ -54,8 +54,8 @@ function AboutPage() {
         <div aria-hidden="true" className="blob w-[26rem] h-[26rem] bg-[#E8D9C5]/70 -right-32 top-10" />
         <div className="relative mx-auto max-w-[90rem] grid grid-cols-1 md:grid-cols-[45fr_55fr] gap-14 lg:gap-24 items-center">
           <div className="relative">
-            <div aria-hidden="true" className="absolute -inset-4 md:-inset-6 rounded-[2.5rem] border border-[#D5CCBF] translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6" />
-            <Reveal variant="clip" className="relative aspect-[3.5/4] overflow-hidden rounded-[2rem] bg-[#E8E1D7]">
+            <div aria-hidden="true" className="absolute -inset-4 md:-inset-6 rounded-[1.5rem] border border-[#D5CCBF] translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6" />
+            <Reveal variant="clip" className="relative aspect-[3.5/4] overflow-hidden rounded-[1.25rem] bg-[#E8E1D7]">
               <img src="/images/about/our-story.png" alt="Our Story - SkinnĆ Aesthetics Clinic" loading="lazy" decoding="async" className="w-full h-full object-cover parallax-img" />
             </Reveal>
           </div>
@@ -75,7 +75,7 @@ function AboutPage() {
       </section>
 
       {/* ───────── FOUNDER (dark) ───────── */}
-      <section id="founder" className="relative mx-3 md:mx-5 rounded-[2rem] md:rounded-[2.5rem] bg-[#3E3028] text-[#F9F6F0] py-24 md:py-36 px-6 md:px-12 overflow-clip">
+      <section id="founder" className="relative mx-3 md:mx-5 rounded-[1.25rem] md:rounded-[1.5rem] bg-[#3E3028] text-[#F9F6F0] py-24 md:py-36 px-6 md:px-12 overflow-clip">
         <div aria-hidden="true" className="blob w-[34rem] h-[34rem] bg-[#8A6E58]/25 -left-40 top-20" />
         <div className="relative mx-auto max-w-[90rem] grid grid-cols-1 md:grid-cols-[55fr_45fr] gap-14 lg:gap-24 items-start">
           <div className="order-2 md:order-1">
@@ -97,7 +97,7 @@ function AboutPage() {
           </div>
 
           <div className="order-1 md:order-2 md:sticky md:top-28">
-            <Reveal variant="clip" className="relative aspect-[3.5/4] overflow-hidden rounded-[2rem]">
+            <Reveal variant="clip" className="relative aspect-[3.5/4] overflow-hidden rounded-[1.25rem]">
               <img src="/images/founder/founder1.png" alt="Aishwarya Kishor Mali, Founder of SkinnĆ Aesthetics Clinic" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#1A1512]/80 to-transparent">
                 <span className="text-[0.65rem] uppercase tracking-[0.2em] text-[#EDE6DC]">Founder, SkinnĆ</span>
@@ -119,7 +119,7 @@ function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {philosophy.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 100} className={i % 2 ? "lg:translate-y-10" : ""}>
-                <div className="group relative h-full overflow-hidden glass bg-white/65 rounded-[1.75rem] p-8 flex flex-col cursor-default transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_rgba(62,48,40,0.15)]">
+                <div className="group relative h-full overflow-hidden glass bg-white/65 rounded-[1rem] p-8 flex flex-col cursor-default transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_rgba(62,48,40,0.15)]">
                   {/* dark fill rises from the bottom on hover */}
                   <span aria-hidden="true" className="absolute inset-0 bg-[#3E3028] origin-bottom scale-y-0 transition-transform duration-500 ease-out group-hover:scale-y-100" />
                   <div className="relative flex items-center justify-between mb-10">
@@ -151,7 +151,7 @@ function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
             {focusAreas.map((f, i) => (
               <Reveal key={f.title} delay={i * 100} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
-                <Link to="/services" search={{ category: f.category }} className={`group relative block overflow-hidden rounded-[2rem] bg-[#3E3028] ${i < 2 ? "h-[24rem] lg:h-[28rem]" : "h-[22rem]"}`}>
+                <Link to="/services" search={{ category: f.category }} className={`group relative block overflow-hidden rounded-[1.25rem] bg-[#3E3028] ${i < 2 ? "h-[24rem] lg:h-[28rem]" : "h-[22rem]"}`}>
                   <img src={f.img} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1A1512]/90 via-[#1A1512]/35 to-[#1A1512]/5" />
                   <span className="absolute top-5 right-5 flex h-11 w-11 items-center justify-center rounded-full border border-[#F9F6F0]/40 text-[#F9F6F0] backdrop-blur-sm transition-all duration-500 group-hover:bg-[#F9F6F0] group-hover:text-[#3E3028] group-hover:rotate-45">

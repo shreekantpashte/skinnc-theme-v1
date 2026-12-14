@@ -1068,7 +1068,7 @@ function TreatmentDetailTemplate() {
             </div>
 
             {treatmentImages[serviceSlug] && (
-              <div className="w-full aspect-[4/3] lg:aspect-[5/4] overflow-hidden rounded-[2rem] bg-[#E8E1D7]">
+              <div className="w-full aspect-[4/3] lg:aspect-[5/4] overflow-hidden rounded-[1.25rem] bg-[#E8E1D7]">
                 <img
                   src={treatmentImages[serviceSlug]}
                   alt={data.name}
@@ -1205,7 +1205,7 @@ function TreatmentDetailTemplate() {
       </section>
 
       {/* 13. Book Consultation CTA */}
-      <section className="mx-3 md:mx-5 rounded-[2rem] md:rounded-[2.5rem] mb-3 bg-[#3E3028] py-20 md:py-24 px-6">
+      <section className="mx-3 md:mx-5 rounded-[1.25rem] md:rounded-[1.5rem] mb-3 bg-[#3E3028] py-20 md:py-24 px-6">
         <Reveal className="mx-auto max-w-[1400px] flex flex-col items-center text-center">
           <p className="font-sans text-[0.65rem] uppercase tracking-[0.25em] text-[#D5CCBF] m-0 mb-6 font-medium">
             Expert Guidance

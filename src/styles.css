@@ -395,3 +395,18 @@ body::before {
     radial-gradient(40rem 40rem at 0% 30%, rgba(232, 207, 192, 0.55), transparent 60%),
     radial-gradient(36rem 36rem at 100% 75%, rgba(217, 194, 167, 0.5), transparent 60%);
 }
+
+/* Treatment strip: keeps moving even with reduced motion (requested); pauses on hover */
+.marquee-always { animation: marquee var(--marquee-s, 40s) linear infinite !important; }
+.marquee-pause:hover .marquee-always { animation-play-state: paused; }
+.text-outline { color: transparent; -webkit-text-stroke: 1px #D9BFA0; }
+.text-outline:hover { color: #D9BFA0; }
+.spin-slow { display: inline-block; animation: spin 8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+/* Video seek bar */
+.video-seek { appearance: none; height: 4px; border-radius: 99px; cursor: pointer;
+  background: linear-gradient(to right, #F9F6F0 var(--p, 0%), rgba(249, 246, 240, 0.3) var(--p, 0%)); }
+.video-seek::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #F9F6F0; }
+.video-seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #F9F6F0; }
