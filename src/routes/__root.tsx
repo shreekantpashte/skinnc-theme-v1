@@ -77,28 +77,28 @@ function SiteHeader() {
   }, []);
 
   // Desktop navigation classes
-  const navLinkBase = "group relative flex flex-col items-center text-[0.68rem] uppercase tracking-[0.16em] text-[#3E3028] transition-colors duration-300 hover:text-[#66574D]";
-  const navTextBase = "transition-all duration-300 font-semibold group-hover:font-bold [.is-active_&]:font-bold";
-  const navLineBase = "absolute -bottom-[5px] left-0 h-[1px] bg-[#3E3028] transition-all duration-300 w-0 group-hover:w-full [.is-active_&]:w-full";
+  const navLinkBase = "group relative flex flex-col items-center rounded-full px-4 py-2 text-[0.92rem] text-[#3E3028] hover:bg-white/60 [&.is-active]:bg-white/80 transition-colors duration-300 hover:text-[#66574D]";
+  const navTextBase = "transition-all duration-300 font-medium";
+  const navLineBase = "hidden";
 
   // Mobile navigation classes
-  const mobLinkBase = "group relative flex flex-col items-center text-[0.8rem] uppercase tracking-[0.14em] text-[#3E3028] transition-transform duration-300 hover:-translate-y-[2px]";
+  const mobLinkBase = "group relative flex flex-col items-center rounded-full px-6 py-2 text-[1.15rem] text-[#3E3028] [&.is-active]:bg-white/80 transition-transform duration-300 hover:-translate-y-[2px]";
 
   return (
-    <header className={`sticky top-0 z-50 w-full border-b transition-all duration-500 ${scrolled ? "bg-[#F3EEE6]/80 backdrop-blur-xl border-[#D5CCBF]/60 shadow-[0_8px_30px_rgba(62,48,40,0.08)]" : "bg-[#F3EEE6] border-[#D5CCBF]/40"}`}>
+    <header className="sticky top-0 z-50 w-full px-3 md:px-5 pt-3">
       {/* Reading progress (CSS scroll timeline; hidden where unsupported) */}
-      <span aria-hidden="true" className="scroll-progress absolute left-0 right-0 bottom-[-1px] h-[2px] bg-gradient-to-r from-[#A49688] via-[#8A6E58] to-[#3E3028] scale-x-0" />
-      <div className={`w-full md:w-[calc(100%-64px)] max-w-[1400px] mx-auto px-6 md:px-0 flex items-center justify-between transition-[height] duration-500 ${scrolled ? "h-[68px] md:h-[72px]" : "h-[76px] md:h-[84px]"}`}>
+      <span aria-hidden="true" className="scroll-progress absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-[#A49688] via-[#8A6E58] to-[#3E3028] scale-x-0" />
+      <div className={`glass mx-auto max-w-[1400px] rounded-full pl-5 pr-2 md:pl-7 flex items-center justify-between h-[64px] transition-all duration-500 ${scrolled ? "shadow-[0_12px_40px_rgba(62,48,40,0.12)] bg-white/70" : "shadow-[0_4px_20px_rgba(62,48,40,0.05)]"}`}>
 
         {/* LEFT: Brand */}
         <div className="flex-1 flex justify-start">
           <Link to="/" className="flex items-center text-[#3E3028] hover:opacity-90 transition-opacity" aria-label="SkinnĆ Aesthetics Clinic, home">
-            <img src="/images/brand/skinnc-logo.svg" alt="SkinnĆ Aesthetics Clinic" className="w-[130px] md:w-[140px] h-auto" />
+            <img src="/images/brand/skinnc-logo.svg" alt="SkinnĆ Aesthetics Clinic" className="w-[118px] md:w-[128px] h-auto" />
           </Link>
         </div>
 
         {/* CENTER: Desktop Navigation */}
-        <nav className="hidden md:flex flex-none items-center justify-center gap-6 lg:gap-10" aria-label="Main navigation">
+        <nav className="hidden md:flex flex-none items-center justify-center gap-1" aria-label="Main navigation">
           <Link to="/" activeProps={{ className: "is-active" }} className={navLinkBase} activeOptions={{ exact: true }}>
             <span className={navTextBase}>Home</span><span className={navLineBase}></span>
           </Link>
@@ -114,16 +114,16 @@ function SiteHeader() {
         </nav>
 
         {/* RIGHT: Desktop Actions */}
-        <div className="hidden md:flex flex-1 items-center justify-end gap-6 lg:gap-8">
-          <a href="https://wa.me/919112241419" target="_blank" rel="noreferrer" className="hidden lg:inline-flex items-center justify-center border border-[#BDB1A4] text-[#3E3028] px-5 py-[0.68rem] text-[0.62rem] uppercase tracking-[0.16em] font-semibold hover:bg-[#3E3028] hover:text-[#F9F6F0] hover:border-[#3E3028] transition-all duration-300">WhatsApp Us</a>
-          <a href="/contact#consultation-form" className="shine whitespace-nowrap flex items-center justify-center bg-[#3E3028] text-[#F9F6F0] px-5 lg:px-7 xl:px-8 py-[0.85rem] text-[0.65rem] uppercase tracking-[0.14em] font-medium hover:-translate-y-[2px] transition-all duration-300 hover:shadow-[0_4px_12px_rgba(62,48,40,0.15)]">
+        <div className="hidden md:flex flex-1 items-center justify-end gap-2">
+          <a href="https://wa.me/919112241419" target="_blank" rel="noreferrer" className="hidden lg:inline-flex items-center justify-center rounded-full text-[#3E3028] px-5 h-12 text-[0.92rem] font-medium hover:bg-white/70 transition-all duration-300">WhatsApp Us</a>
+          <a href="/contact#consultation-form" className="shine whitespace-nowrap flex items-center justify-center rounded-full bg-[#3E3028] text-[#F9F6F0] px-6 h-12 text-[0.92rem] font-medium hover:-translate-y-[1px] transition-all duration-300 hover:shadow-[0_10px_24px_rgba(62,48,40,0.25)]">
              Book Consultation
           </a>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden relative z-50 p-2 flex flex-col justify-center items-center gap-1.5 w-10 h-10"
+          className="md:hidden relative z-50 p-2 flex flex-col justify-center items-center gap-1.5 w-12 h-12 rounded-full bg-white/70"
           aria-label="Toggle Navigation"
           onClick={() => setMenuOpen(!menuOpen)}
         >
@@ -135,8 +135,8 @@ function SiteHeader() {
       </div>
 
       {/* MOBILE MENU OVERLAY */}
-      <div className={`fixed inset-0 top-[76px] bg-[#F3EEE6] z-40 flex flex-col items-center pt-12 gap-8 transition-transform duration-500 md:hidden ${menuOpen ? "translate-x-0" : "translate-x-full"}`}>
-        <nav className="flex flex-col items-center gap-8" aria-label="Mobile navigation" onClick={() => setMenuOpen(false)}>
+      <div className={`glass fixed left-3 right-3 top-[84px] bottom-3 rounded-[2rem] bg-white/80 z-40 flex flex-col items-center pt-12 gap-8 transition-all duration-500 md:hidden ${menuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"}`}>
+        <nav className="flex flex-col items-center gap-3" aria-label="Mobile navigation" onClick={() => setMenuOpen(false)}>
           <Link to="/" activeProps={{ className: "is-active" }} className={mobLinkBase} activeOptions={{ exact: true }}>
             <span className={navTextBase}>Home</span><span className={navLineBase}></span>
           </Link>
@@ -152,10 +152,10 @@ function SiteHeader() {
         </nav>
 
         <div className="flex flex-col items-center gap-6 mt-6 w-full px-12 pb-12">
-          <a href="https://wa.me/919112241419" target="_blank" rel="noreferrer" className="text-[0.75rem] uppercase tracking-[0.14em] text-[#66574D] hover:text-[#3E3028] transition-colors border-b border-[#D5CCBF]/50 pb-1">
+          <a href="https://wa.me/919112241419" target="_blank" rel="noreferrer" className="text-[0.95rem] text-[#66574D] hover:text-[#3E3028] transition-colors">
             WhatsApp: 9112241419
           </a>
-          <a href="/contact" className="flex items-center justify-center bg-[#3E3028] text-[#F9F6F0] px-8 py-3 w-full max-w-[250px] text-[0.75rem] uppercase tracking-[0.15em] font-medium hover:bg-[#1a120f] transition-all hover:shadow-md hover:-translate-y-[2px]">
+          <a href="/contact" className="flex items-center justify-center rounded-full bg-[#3E3028] text-[#F9F6F0] px-8 h-12 w-full max-w-[260px] text-[0.95rem] font-medium hover:bg-[#1a120f] transition-all hover:shadow-md">
              Book Consultation
           </a>
         </div>
@@ -169,7 +169,7 @@ function SiteFooter() {
   const fLineBase = "absolute -bottom-1 left-0 h-[1px] bg-[#F9F6F0]/50 w-0 group-hover:w-full transition-all duration-300";
 
   return (
-    <footer className="w-full bg-[#3E3028] pt-[72px] pb-[72px] md:pt-[96px] md:pb-[80px] px-6 md:px-0 mt-auto">
+    <footer className="mx-3 md:mx-5 mb-3 rounded-[2rem] md:rounded-[2.5rem] bg-[#3E3028] pt-[72px] pb-[72px] md:pt-[96px] md:pb-[80px] px-6 md:px-0 mt-auto">
       <div className="w-full md:w-[calc(100%-64px)] max-w-[1400px] mx-auto">
 
         {/* Main Footer Content */}

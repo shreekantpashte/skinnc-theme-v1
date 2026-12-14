@@ -45,7 +45,7 @@ function Dropdown({ options, selected, onSelect, placeholder, className = "" }: 
         <svg className="w-3.5 h-3.5 text-[#A49688] transition-transform shrink-0" style={{ transform: open ? 'rotate(180deg)' : 'none' }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       {open && (
-        <div className="absolute z-50 top-[calc(100%+4px)] left-0 w-full min-w-[200px] bg-[#F9F6F0] border border-[#d8cec0] shadow-sm rounded-sm py-1.5 flex flex-col max-h-[300px] overflow-auto">
+        <div className="absolute z-50 top-[calc(100%+4px)] left-0 w-full min-w-[200px] bg-white border border-[#d8cec0] shadow-lg rounded-2xl py-1.5 flex flex-col max-h-[300px] overflow-auto">
           {options.map((opt: any) => (
             <button
               key={opt}
@@ -270,11 +270,11 @@ function ServicesPage() {
       />
 
       {/* 2 & 3. PREMIUM SERVICE FILTER */}
-      <section className="bg-[#F9F6F0]/85 backdrop-blur-xl py-4 md:py-5 border-b border-[#D5CCBF]/40 sticky top-[68px] md:top-[72px] z-30 shadow-[0_8px_30px_rgba(62,48,40,0.05)]">
+      <section className="py-3 md:py-4 sticky top-[76px] z-30 bg-[linear-gradient(to_bottom,#F3ECE3_78%,rgba(243,236,227,0))] pb-6 md:pb-8">
         <div className="mx-auto max-w-[1400px] px-6 md:px-12 flex flex-col gap-4">
 
           {/* Premium Filter Toolbar */}
-          <div className="bg-white border border-[#d8cec0] rounded-[2px] shadow-sm focus-within:border-[#3E3028] focus-within:shadow-[0_8px_24px_rgba(62,48,40,0.1)] flex flex-col md:flex-row items-stretch md:items-center justify-between min-h-[56px] relative z-20 transition-all">
+          <div className="glass bg-white/75 rounded-[1.5rem] md:rounded-full overflow-visible shadow-[0_12px_40px_rgba(62,48,40,0.1)] focus-within:border-[#3E3028] focus-within:shadow-[0_8px_24px_rgba(62,48,40,0.1)] flex flex-col md:flex-row items-stretch md:items-center justify-between min-h-[56px] relative z-20 transition-all">
 
             {/* Desktop Left: Search */}
             <div className="relative flex-[1] min-w-[280px] h-[56px] flex items-center border-b md:border-b-0 md:border-r border-[#d8cec0]">
@@ -347,7 +347,7 @@ function ServicesPage() {
                 key={c}
                 onClick={() => handleSetFilter(c)}
                 aria-pressed={filter === c}
-                className={`px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em] border transition-all duration-300 ${filter === c ? "bg-[#3E3028] border-[#3E3028] text-[#F9F6F0] shadow-[0_6px_16px_rgba(62,48,40,0.2)]" : "border-[#D5CCBF] text-[#66574D] hover:border-[#3E3028] hover:text-[#3E3028]"}`}
+                className={`rounded-full px-4 py-2 text-[0.85rem] font-medium border transition-all duration-300 ${filter === c ? "bg-[#3E3028] border-[#3E3028] text-[#F9F6F0] shadow-[0_6px_16px_rgba(62,48,40,0.2)]" : "border-[#D5CCBF] text-[#66574D] hover:border-[#3E3028] hover:text-[#3E3028]"}`}
               >
                 {c === "ALL" ? "All Services" : c}
               </button>
@@ -358,7 +358,7 @@ function ServicesPage() {
       </section>
 
       {/* 4. SERVICE DIRECTORY */}
-      <section className="bg-[#F3EEE6] py-16 md:py-24 min-h-[50vh]">
+      <section className=" py-16 md:py-24 min-h-[50vh]">
         <div className="mx-auto max-w-[1400px] px-6 md:px-12">
 
           <div className="flex items-center justify-between mb-8 md:mb-10">
@@ -368,7 +368,7 @@ function ServicesPage() {
           </div>
 
           {filteredTreatments.length === 0 ? (
-            <div className="text-center py-24 md:py-32 flex flex-col items-center justify-center bg-[#F9F6F0] border border-[#d8cec0] rounded-[2px] shadow-sm">
+            <div className="text-center py-24 md:py-32 flex flex-col items-center justify-center bg-[#F9F6F0] border border-[#d8cec0] rounded-2xl shadow-sm">
               <p className="text-[#3E3028] font-serif text-2xl md:text-3xl mb-4">No treatments found</p>
               <p className="text-[#66574D] font-sans text-base mb-8 max-w-md">Try changing your search or filters.</p>
               <button onClick={clearFilters} className="text-[0.65rem] uppercase tracking-[0.15em] text-[#66574D] border-b border-[#D5CCBF] hover:border-[#3E3028] hover:text-[#3E3028] pb-1 transition-colors">
@@ -394,7 +394,7 @@ function ServicesPage() {
                     {t.concerns && t.concerns.length > 0 && (
                       <div className="flex flex-wrap gap-2 mb-8">
                         {t.concerns.map(c => (
-                          <span key={c} className="text-[0.62rem] uppercase tracking-[0.1em] text-[#8A6E58] bg-[#F3EEE6] px-2.5 py-1 font-medium">
+                          <span key={c} className="rounded-full text-[0.62rem] uppercase tracking-[0.1em] text-[#8A6E58] bg-[#F3EEE6] px-2.5 py-1 font-medium">
                             {c}
                           </span>
                         ))}
@@ -412,10 +412,10 @@ function ServicesPage() {
                   <Reveal key={t.id} delay={(i % 3) * 75}>
                     <Link
                       to="/services/$serviceSlug" params={{ serviceSlug: slugify(t.name) }}
-                      className="group flex flex-col bg-white border border-[#D5CCBF]/60 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-[#A49688] hover:shadow-[0_30px_60px_rgba(62,48,40,0.14)] h-full"
+                      className="group flex flex-col glass bg-white/70 p-2.5 rounded-[2rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-[#A49688] hover:shadow-[0_30px_60px_rgba(62,48,40,0.14)] h-full"
                     >
-                      <div className="relative aspect-[4/3] bg-[#E8E1D7] overflow-hidden">
-                        <span className="absolute top-4 left-4 z-10 bg-[#F9F6F0]/90 backdrop-blur px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.16em] text-[#3E3028]">{t.category}</span>
+                      <div className="relative aspect-[4/3] bg-[#E8E1D7] overflow-hidden rounded-[1.75rem]">
+                        <span className="absolute top-4 left-4 z-10 rounded-full bg-[#F9F6F0]/90 backdrop-blur px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.16em] text-[#3E3028]">{t.category}</span>
                         <span className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#F9F6F0]/90 text-[#3E3028] opacity-0 -translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"><ArrowUpRight className="w-4 h-4" /></span>
                         {treatmentImages[slugify(t.name)] ? (
                           <img
@@ -442,7 +442,7 @@ function ServicesPage() {
       </section>
 
       {/* 5. FIND THE RIGHT CARE FOR YOUR CONCERN */}
-      <section className="bg-[#F9F6F0] py-16 md:py-24 border-t border-[#D5CCBF]/30">
+      <section className=" py-16 md:py-24 border-t border-[#D5CCBF]/30">
         <div className="mx-auto max-w-[1400px] px-6 md:px-12">
           <div className="text-center mb-12 md:mb-16">
             <Reveal><Eyebrow center>Concern Guide</Eyebrow></Reveal>
@@ -456,7 +456,7 @@ function ServicesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 lg:gap-8">
             {concernJourneys.map((journey, i) => (
-              <Reveal key={i} delay={(i % 2) * 100} className="bg-[#F3EEE6] border border-[#D5CCBF]/50 p-6 md:p-8 flex flex-col h-full transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_50px_rgba(62,48,40,0.1)]">
+              <Reveal key={i} delay={(i % 2) * 100} className="glass bg-white/55 rounded-[1.75rem] p-6 md:p-8 flex flex-col h-full transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_50px_rgba(62,48,40,0.1)]">
                 <h3 className="font-serif text-xl md:text-2xl text-[#3E3028] mb-6 border-b border-[#D5CCBF] pb-4">
                   {journey.concern}
                 </h3>
@@ -477,7 +477,7 @@ function ServicesPage() {
                       <span className="block text-[#3E3028] font-medium mb-1.5 uppercase tracking-[0.1em] text-[0.7rem]">Possible Options</span>
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {journey.options.map(opt => (
-                          <span key={opt} className="inline-block bg-[#F9F6F0] border border-[#D5CCBF]/60 px-2 py-1 rounded-sm text-[0.7rem] uppercase tracking-wide font-medium text-[#A49688]">
+                          <span key={opt} className="inline-block bg-white/80 border border-[#D5CCBF]/60 px-2.5 py-1 rounded-full text-[0.7rem] uppercase tracking-wide font-medium text-[#A49688]">
                             {opt}
                           </span>
                         ))}
@@ -501,7 +501,7 @@ function ServicesPage() {
       </section>
 
       {/* 6. BEFORE YOUR CONSULTATION FAQ */}
-      <section className="bg-[#EDE5D8] py-16 md:py-24 border-t border-[#D5CCBF]/30">
+      <section className=" py-16 md:py-24 border-t border-[#D5CCBF]/30">
         <div className="mx-auto max-w-[900px] px-6 md:px-12">
           <Reveal className="text-center mb-14">
             <Eyebrow center>FAQ</Eyebrow>

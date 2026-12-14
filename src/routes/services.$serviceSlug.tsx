@@ -1068,7 +1068,7 @@ function TreatmentDetailTemplate() {
             </div>
 
             {treatmentImages[serviceSlug] && (
-              <div className="w-full aspect-[4/3] lg:aspect-[5/4] overflow-hidden border border-[#D5CCBF]/60 bg-[#E8E1D7]">
+              <div className="w-full aspect-[4/3] lg:aspect-[5/4] overflow-hidden rounded-[2rem] bg-[#E8E1D7]">
                 <img
                   src={treatmentImages[serviceSlug]}
                   alt={data.name}
@@ -1083,7 +1083,7 @@ function TreatmentDetailTemplate() {
       </main>
 
       {/* 3, 4, 5, 6 - DETAILED CONTENT SECTIONS */}
-      <section className="bg-[#F3EEE6] py-16 md:py-24">
+      <section className=" py-16 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
 
           {/* 3. Concerns It May Address & 4. Who May Be Suitable */}
@@ -1100,7 +1100,7 @@ function TreatmentDetailTemplate() {
               </ul>
             </Reveal>
 
-            <Reveal delay={100} className="bg-[#EDE5D8] p-8 lg:p-10 border border-[#D5CCBF]/50 rounded-[2px] flex flex-col justify-center">
+            <Reveal delay={100} className="bg-[#EDE5D8] p-8 lg:p-10 border border-[#D5CCBF]/50 rounded-2xl flex flex-col justify-center">
               <h3 className="font-serif text-2xl text-[#3E3028] mb-4">Who May Be Suitable</h3>
               <p className="font-sans text-[#66574D] leading-relaxed">
                 {data.suitableFor}
@@ -1110,7 +1110,7 @@ function TreatmentDetailTemplate() {
 
           {/* 5. When Medical Consultation May Be Needed & 6. Potential Benefits */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
-            <Reveal delay={0} className="bg-[#EDE5D8] p-8 lg:p-10 border border-[#D5CCBF]/50 rounded-[2px] flex flex-col justify-center">
+            <Reveal delay={0} className="bg-[#EDE5D8] p-8 lg:p-10 border border-[#D5CCBF]/50 rounded-2xl flex flex-col justify-center">
               <h3 className="font-serif text-2xl text-[#3E3028] mb-4">When Medical Consultation May Be Needed</h3>
               <p className="font-sans text-[#66574D] leading-relaxed">
                 {data.medicalConsultation}
@@ -1121,7 +1121,7 @@ function TreatmentDetailTemplate() {
               <h2 className="text-[0.75rem] uppercase tracking-[0.15em] font-medium text-[#A49688] mb-6">Potential Benefits</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {data.benefits.map((benefit, i) => (
-                  <div key={i} className="bg-[#F9F6F0] border border-[#D5CCBF]/60 p-5 rounded-[2px] flex items-center h-full">
+                  <div key={i} className="bg-[#F9F6F0] border border-[#D5CCBF]/60 p-5 rounded-2xl flex items-center h-full">
                     <p className="font-sans text-[#3E3028] font-medium text-[0.95rem]">{benefit}</p>
                   </div>
                 ))}
@@ -1133,7 +1133,7 @@ function TreatmentDetailTemplate() {
       </section>
 
       {/* 7. Treatment Duration | 8. Number of Sessions | 9. Downtime */}
-      <section className="bg-[#F9F6F0] py-10 md:py-12 border-y border-[#D5CCBF]/30">
+      <section className=" py-10 md:py-12 border-y border-[#D5CCBF]/30">
         <Reveal className="mx-auto max-w-[1200px] px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-[#D5CCBF]/50">
             <div className="flex flex-col items-center justify-center text-center p-4">
@@ -1158,14 +1158,14 @@ function TreatmentDetailTemplate() {
       </section>
 
       {/* 10. Aftercare & 11. Precautions */}
-      <section className="bg-[#F3EEE6] py-16 md:py-24">
+      <section className=" py-16 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
             <Reveal delay={0}>
               <h2 className="text-[0.75rem] uppercase tracking-[0.15em] font-medium text-[#A49688] mb-6">Aftercare Instructions</h2>
               <ul className="flex flex-col gap-4">
                 {data.aftercare.map((item, i) => (
-                  <li key={i} className="flex gap-4 p-4 bg-[#F9F6F0]/50 border border-[#D5CCBF]/40 rounded-[2px]">
+                  <li key={i} className="flex gap-4 p-4 bg-[#F9F6F0]/50 border border-[#D5CCBF]/40 rounded-2xl">
                     <span className="font-serif text-[#A49688] text-lg">{(i + 1).toString().padStart(2, '0')}</span>
                     <p className="font-sans text-[#66574D] text-[0.95rem] leading-relaxed">{item}</p>
                   </li>
@@ -1177,7 +1177,7 @@ function TreatmentDetailTemplate() {
               <h2 className="text-[0.75rem] uppercase tracking-[0.15em] font-medium text-[#A49688] mb-6">Precautions</h2>
               <ul className="flex flex-col gap-4">
                 {data.precautions.map((item, i) => (
-                  <li key={i} className="flex gap-4 items-start p-4 bg-[#F9F6F0]/50 border border-[#D5CCBF]/40 rounded-[2px]">
+                  <li key={i} className="flex gap-4 items-start p-4 bg-[#F9F6F0]/50 border border-[#D5CCBF]/40 rounded-2xl">
                     <span className="w-1.5 h-1.5 rounded-sm bg-[#A49688] mt-2 shrink-0"></span>
                     <p className="font-sans text-[#66574D] text-[0.95rem] leading-relaxed">{item}</p>
                   </li>
@@ -1189,7 +1189,7 @@ function TreatmentDetailTemplate() {
       </section>
 
       {/* 12. FAQs */}
-      <section className="bg-[#F9F6F0] py-16 md:py-24 border-t border-[#D5CCBF]/30">
+      <section className=" py-16 md:py-24 border-t border-[#D5CCBF]/30">
         <Reveal className="mx-auto max-w-[800px] px-6">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl md:text-4xl text-[#3E3028] mb-4">Frequently Asked Questions</h2>
@@ -1205,7 +1205,7 @@ function TreatmentDetailTemplate() {
       </section>
 
       {/* 13. Book Consultation CTA */}
-      <section className="bg-[#6A5145] py-20 md:py-24 px-6 border-t border-[#D5CCBF]/20">
+      <section className="mx-3 md:mx-5 rounded-[2rem] md:rounded-[2.5rem] mb-3 bg-[#3E3028] py-20 md:py-24 px-6">
         <Reveal className="mx-auto max-w-[1400px] flex flex-col items-center text-center">
           <p className="font-sans text-[0.65rem] uppercase tracking-[0.25em] text-[#D5CCBF] m-0 mb-6 font-medium">
             Expert Guidance
@@ -1220,7 +1220,7 @@ function TreatmentDetailTemplate() {
           <div className="flex flex-col sm:flex-row items-center gap-5 w-full sm:w-auto">
             <Link
               to="/contact"
-              className="w-full sm:w-auto flex items-center justify-center bg-[#F9F6F0] text-[#3E3028] px-8 py-3.5 text-[0.7rem] uppercase tracking-[0.15em] font-medium transition-all hover:bg-white hover:-translate-y-[2px] shadow-sm"
+              className="w-full sm:w-auto flex items-center justify-center rounded-full bg-[#F9F6F0] text-[#3E3028] px-8 py-3.5 text-[0.95rem] font-medium transition-all hover:bg-white hover:-translate-y-[2px] shadow-sm"
             >
               Book Consultation
             </Link>
@@ -1228,7 +1228,7 @@ function TreatmentDetailTemplate() {
               href="https://wa.me/919112241419"
               target="_blank"
               rel="noreferrer"
-              className="w-full sm:w-auto flex items-center justify-center bg-transparent border border-[#D5CCBF]/40 text-[#F9F6F0] px-8 py-3.5 text-[0.7rem] uppercase tracking-[0.15em] font-medium transition-all hover:bg-white/10 hover:-translate-y-[2px]"
+              className="w-full sm:w-auto flex items-center justify-center rounded-full bg-transparent border border-[#D5CCBF]/40 text-[#F9F6F0] px-8 py-3.5 text-[0.95rem] normal-case tracking-[0.15em] font-medium transition-all hover:bg-white/10 hover:-translate-y-[2px]"
             >
               WhatsApp Us
             </a>

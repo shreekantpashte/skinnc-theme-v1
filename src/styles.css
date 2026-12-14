@@ -1,12 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
 
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @theme inline {
-  --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--surface);
@@ -27,7 +27,7 @@
 }
 
 :root {
-  --background: oklch(0.956 0.014 89);
+  --background: #F3ECE3;
   --surface: oklch(0.979 0.009 88);
   --foreground: oklch(0.36 0.025 55);
   --primary: oklch(0.39 0.03 53);
@@ -293,8 +293,8 @@
 html { scroll-behavior: smooth; }
 ::selection { background: #3E3028; color: #F9F6F0; }
 
-/* Headings stay in Manrope; the highlighted word is set apart by colour only */
-.font-serif { letter-spacing: -0.02em; }
+/* Soft Glass: headings in Plus Jakarta Sans 500, tight tracking (unlayered so it wins over font-normal) */
+.font-serif { letter-spacing: -0.035em; font-weight: 500; }
 .font-serif em { font-style: normal; color: #8A6E58; }
 
 /* Scroll reveal (see components/motion.tsx) */
@@ -372,4 +372,26 @@ html { scroll-behavior: smooth; }
   .fade-up { animation: none; opacity: 1; }
   .marquee-track { animation: none !important; }
   .marquee-reduce-scroll { overflow-x: auto; }
+}
+/* ---------- Soft Glass theme ---------- */
+@layer components {
+.glass {
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+.glass-dark {
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+}
+/* Soft blush/sand glow behind the whole page */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40rem 40rem at 0% 30%, rgba(232, 207, 192, 0.55), transparent 60%),
+    radial-gradient(36rem 36rem at 100% 75%, rgba(217, 194, 167, 0.5), transparent 60%);
 }
