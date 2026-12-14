@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Pause, Play } from "lucide-react";
 import { CountUp, Reveal, SplitWords } from "../components/motion";
+import { CtaBand, Eyebrow, MAPS, WA, WA_BOOK, btnDark, btnGhostLight, btnLight, btnOutline, h2Class as h2 } from "../components/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,7 +19,6 @@ export const Route = createFileRoute("/")({
 });
 
 const SLIDE_MS = 6000;
-const WA = "https://wa.me/919112241419";
 const GOOGLE_REVIEWS =
   "https://www.google.com/search?client=ms-android-samsung-rvo1&hs=B17&sca_esv=3cb11f4b13d19c80&hl=en-IN&cs=1&sxsrf=APpeQnvXmjpZrT65UvJzHc1isRE2evwSIg:1786964433377&kgmid=/g/11zwm_bhjf&q=Skinn+C+Aesthetics+Clinic&shem=epsd1,ltae,rimspwouoe&shndl=30&source=sh/x/loc/act/m1/4&kgs=0432089d2a20b227&utm_source=epsd1,ltae,rimspwouoe,sh/x/loc/act/m1/4";
 
@@ -67,20 +67,7 @@ const instagramVideos = [
   "/videos/instagram/instagram-05.mp4",
 ];
 
-const btnDark = "shine inline-flex items-center justify-center gap-2 border border-[#3E3028] bg-[#3E3028] text-[#F9F6F0] px-9 py-[1.1rem] text-[0.7rem] uppercase tracking-[0.14em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(62,48,40,0.25)]";
-const btnOutline = "inline-flex items-center justify-center gap-2 border border-[#3E3028] bg-transparent text-[#3E3028] px-9 py-[1.1rem] text-[0.7rem] uppercase tracking-[0.14em] transition-all duration-300 hover:bg-[#3E3028] hover:text-[#F9F6F0]";
-const h2 = "font-serif text-[2.2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.1] text-[#3E3028] font-normal tracking-tight";
 
-function Eyebrow({ children, center = false, light = false }: { children: ReactNode; center?: boolean; light?: boolean }) {
-  const line = `h-[1px] w-8 md:w-12 ${light ? "bg-[#D5CCBF]/50" : "bg-[#A49688]"}`;
-  return (
-    <div className={`flex items-center gap-4 mb-6 ${center ? "justify-center" : ""}`}>
-      <span className={line} />
-      <span className={`text-[0.65rem] tracking-[0.3em] uppercase ${light ? "text-[#D5CCBF]" : "text-[#A49688]"}`}>{children}</span>
-      {center && <span className={line} />}
-    </div>
-  );
-}
 
 function Stars({ className = "" }: { className?: string }) {
   return <span className={`text-[#E0B04B] tracking-[0.15em] ${className}`} aria-label="5 out of 5 stars">★★★★★</span>;
@@ -516,37 +503,10 @@ function HomePage() {
       )}
 
       {/* ───────── CTA ───────── */}
-      <section className="grain relative w-full bg-[#3E3028] py-28 md:py-40 px-6 md:px-12 overflow-hidden">
-        <div aria-hidden="true" className="blob w-[30rem] h-[30rem] bg-[#D9BFA0]/30 -left-20 -top-20" />
-        <div aria-hidden="true" className="blob w-[26rem] h-[26rem] bg-[#8A6E58]/40 -right-10 -bottom-24" style={{ animationDelay: "-9s" }} />
-
-        <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
-          <Reveal><Eyebrow center light>Ready to get started?</Eyebrow></Reveal>
-          <Reveal delay={100}>
-            <h2 className="font-serif text-[2.4rem] md:text-[3.75rem] lg:text-[4.25rem] leading-[1.08] text-[#F9F6F0] mb-8 font-normal tracking-tight">
-              Let's Talk About <em className="!text-[#D9BFA0]">Your Concerns</em>
-            </h2>
-          </Reveal>
-          <Reveal delay={200}>
-            <p className="text-[#D5CCBF] text-[1.05rem] md:text-[1.15rem] leading-[1.7] mb-12 max-w-lg mx-auto">
-              Schedule a personalised consultation to discuss your skin, hair or aesthetic goals with our trusted team.
-            </p>
-          </Reveal>
-          <Reveal delay={300} className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-5 w-full sm:w-auto">
-            <a
-              href="https://wa.me/919112241419?text=Hello%20Skinn%C4%86%20Aesthetics%20Clinic%2C%20I%20would%20like%20to%20book%20a%20consultation.%20Please%20share%20available%20appointment%20slots."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shine flex items-center justify-center gap-2 border border-[#F9F6F0] bg-[#F9F6F0] text-[#3E3028] px-10 py-[1.2rem] text-[0.7rem] uppercase tracking-[0.14em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.3)] w-full sm:w-auto"
-            >
-              Book Consultation <ArrowUpRight className="w-4 h-4" />
-            </a>
-            <a href={WA} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 border border-[#F9F6F0]/30 bg-transparent text-[#F9F6F0] px-10 py-[1.2rem] text-[0.7rem] uppercase tracking-[0.14em] transition-all duration-300 hover:border-[#F9F6F0] hover:bg-[#F9F6F0]/10 w-full sm:w-auto">
-              <MessageCircle className="w-4 h-4" /> WhatsApp Us
-            </a>
-          </Reveal>
-        </div>
-      </section>
+      <CtaBand eyebrow="Ready to get started?" title="Let's Talk About" accent="Your Concerns" text="Schedule a personalised consultation to discuss your skin, hair or aesthetic goals with our trusted team.">
+        <a href={WA_BOOK} target="_blank" rel="noopener noreferrer" className={`${btnLight} w-full sm:w-auto`}>Book Consultation <ArrowUpRight className="w-4 h-4" /></a>
+        <a href={WA} target="_blank" rel="noopener noreferrer" className={`${btnGhostLight} w-full sm:w-auto`}><MessageCircle className="w-4 h-4" /> WhatsApp Us</a>
+      </CtaBand>
 
       {/* ───────── LOCATION ───────── */}
       <section className="w-full bg-[#F9F6F0] py-24 md:py-36 px-6 md:px-12">
@@ -576,7 +536,7 @@ function HomePage() {
             </Reveal>
 
             <Reveal delay={400} className="flex flex-col sm:flex-row items-center gap-4">
-              <a href="https://maps.app.goo.gl/7thTW4Z7ppUV9oB39" target="_blank" rel="noopener noreferrer" className={`${btnDark} w-full sm:w-auto`}>
+              <a href={MAPS} target="_blank" rel="noopener noreferrer" className={`${btnDark} w-full sm:w-auto`}>
                 Get Directions <ArrowUpRight className="w-4 h-4" />
               </a>
               <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-[#D5CCBF] text-[#3E3028] px-9 py-[1.1rem] text-[0.7rem] uppercase tracking-[0.14em] transition-all duration-300 hover:border-[#3E3028] hover:bg-[#3E3028]/5 w-full sm:w-auto">

@@ -1,7 +1,8 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Search, X, SlidersHorizontal, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle, Plus, Search, X, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Reveal } from "../components/motion";
+import { CtaBand, Eyebrow, PageHero, WA, btnGhostLight, btnLight, h2Class } from "../components/site";
 
 export const Route = createFileRoute("/services/")({
   validateSearch: (search: Record<string, unknown>): { category?: string } => {
@@ -140,9 +141,10 @@ const treatmentImages: Record<string, string> = {
   "medical-consultation": "/images/services/treatments/medical-consultation.png",
 };
 
+const categoryAliases: Record<string, string> = { skin: "SKIN TREATMENTS", facials: "SKIN TREATMENTS", hair: "HAIR & SCALP" };
 const unslugify = (slug: string) => {
   const found = categories.find(c => slugify(c) === slug.toLowerCase());
-  return found || "ALL";
+  return found || categoryAliases[slug.toLowerCase()] || "ALL";
 };
 
 const beforeConsultationFaqs = [
@@ -176,26 +178,24 @@ const beforeConsultationFaqs = [
   }
 ];
 
-function FAQAccordion({ question, answer }: { question: string; answer: string }) {
+function FAQAccordion({ question, answer, index }: { question: string; answer: string; index: number }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="border-b border-[#D5CCBF]/60">
+    <div className={`border-b border-[#D5CCBF]/70 transition-colors duration-500 ${isOpen ? "bg-[#F9F6F0]" : ""}`}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full py-6 flex items-center justify-between text-left focus:outline-none group"
+        aria-expanded={isOpen}
+        className="w-full py-6 px-2 md:px-6 flex items-center gap-5 text-left group"
       >
-        <span className="font-serif text-lg md:text-xl text-[#3E3028] group-hover:text-[#A49688] transition-colors pr-4">
-          {question}
+        <span className="text-[0.7rem] tracking-[0.2em] text-[#A49688] shrink-0">{String(index + 1).padStart(2, "0")}</span>
+        <span className="flex-1 font-serif text-[1.1rem] md:text-[1.25rem] text-[#3E3028] group-hover:text-[#8A6E58] transition-colors">{question}</span>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${isOpen ? "rotate-45 bg-[#3E3028] border-[#3E3028] text-[#F9F6F0]" : "border-[#D5CCBF] text-[#A49688] group-hover:border-[#3E3028]"}`}>
+          <Plus className="w-4 h-4" />
         </span>
-        <ChevronDown
-          className={`w-5 h-5 text-[#A49688] transition-transform duration-300 shrink-0 ${isOpen ? "rotate-180" : ""}`}
-        />
       </button>
-      <div
-        className={`overflow-hidden transition-all duration-500 ease-in-out ${isOpen ? "max-h-[500px] opacity-100 mb-6" : "max-h-0 opacity-0"}`}
-      >
-        <p className="font-sans text-[#66574D] leading-relaxed">
-          {answer}
+      <div className={`grid transition-[grid-template-rows] duration-500 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+        <p className="overflow-hidden text-[#66574D] leading-[1.8] px-2 md:pl-[4.25rem] md:pr-16">
+          <span className="block pb-7">{answer}</span>
         </p>
       </div>
     </div>
@@ -262,24 +262,19 @@ function ServicesPage() {
 
   return (
     <>
-      {/* 1. COMPACT SERVICES HERO */}
-      <main className="relative bg-[#EDE5D8] bg-cover bg-center bg-fixed flex flex-col justify-center items-center py-16 md:py-20 min-h-[40vh] md:min-h-[42vh] lg:min-h-[45vh] border-b border-[#D5CCBF]/40" style={{ backgroundImage: 'url("/images/services/service-hero.png")', backgroundAttachment: "fixed" }}>
-        <div className="absolute inset-0 bg-[#1F1713]/50" aria-hidden="true" />
-        <Reveal className="relative z-10 mx-auto max-w-[1400px] w-full px-6 md:px-[32px] flex flex-col items-center justify-center text-center">
-          <div className="flex flex-col items-center gap-[16px] md:gap-[20px] max-w-[48rem]">
-            <p className="eyebrow inline-block border-t border-white/60 pt-[1.7rem] !text-white"> Our Services </p>
-            <h1 className="font-serif font-normal text-4xl md:text-5xl lg:text-6xl text-white leading-tight"> Services </h1>
-            <p className="max-w-[34rem] font-sans text-lg md:text-xl text-white/90"> Explore our skin, hair and facial care services, designed around your individual concerns and needs. </p>
-          </div>
-        </Reveal>
-      </main>
+      <PageHero
+        image="/images/services/service-hero.png"
+        eyebrow="Our Services"
+        title="Services"
+        subtitle="Explore our skin, hair and facial care services, designed around your individual concerns and needs."
+      />
 
       {/* 2 & 3. PREMIUM SERVICE FILTER */}
-      <section className="bg-[#F9F6F0] py-6 md:py-10 border-b border-[#D5CCBF]/30 sticky top-[76px] md:top-[84px] z-30 shadow-[0_4px_20px_rgba(62,48,40,0.02)]">
-        <Reveal delay={0} className="mx-auto max-w-[1400px] px-6 md:px-12 flex flex-col gap-4">
+      <section className="bg-[#F9F6F0]/85 backdrop-blur-xl py-4 md:py-5 border-b border-[#D5CCBF]/40 sticky top-[68px] md:top-[72px] z-30 shadow-[0_8px_30px_rgba(62,48,40,0.05)]">
+        <div className="mx-auto max-w-[1400px] px-6 md:px-12 flex flex-col gap-4">
 
           {/* Premium Filter Toolbar */}
-          <div className="bg-[#F9F6F0] border border-[#d8cec0] rounded-[2px] shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between min-h-[56px] relative z-20 transition-all">
+          <div className="bg-white border border-[#d8cec0] rounded-[2px] shadow-sm focus-within:border-[#3E3028] focus-within:shadow-[0_8px_24px_rgba(62,48,40,0.1)] flex flex-col md:flex-row items-stretch md:items-center justify-between min-h-[56px] relative z-20 transition-all">
 
             {/* Desktop Left: Search */}
             <div className="relative flex-[1] min-w-[280px] h-[56px] flex items-center border-b md:border-b-0 md:border-r border-[#d8cec0]">
@@ -315,7 +310,7 @@ function ServicesPage() {
                   selected={filter}
                   placeholder="All Services"
                   onSelect={handleSetFilter}
-                  className="border-b md:border-b-0 md:border-r border-[#d8cec0] md:w-[150px] lg:w-[170px]"
+                  className="border-b md:border-b-0 border-[#d8cec0] md:hidden"
                />
 
                <Dropdown
@@ -345,7 +340,21 @@ function ServicesPage() {
             </div>
           )}
 
-        </Reveal>
+          {/* Category pills (desktop) */}
+          <div className="hidden md:flex flex-wrap gap-2">
+            {categories.map((c) => (
+              <button
+                key={c}
+                onClick={() => handleSetFilter(c)}
+                aria-pressed={filter === c}
+                className={`px-4 py-2 text-[0.65rem] uppercase tracking-[0.14em] border transition-all duration-300 ${filter === c ? "bg-[#3E3028] border-[#3E3028] text-[#F9F6F0] shadow-[0_6px_16px_rgba(62,48,40,0.2)]" : "border-[#D5CCBF] text-[#66574D] hover:border-[#3E3028] hover:text-[#3E3028]"}`}
+              >
+                {c === "ALL" ? "All Services" : c}
+              </button>
+            ))}
+          </div>
+
+        </div>
       </section>
 
       {/* 4. SERVICE DIRECTORY */}
@@ -372,9 +381,6 @@ function ServicesPage() {
                 const cardContent = (
                   <div className="p-8 lg:p-10 flex flex-col flex-1">
                     <div className="flex flex-col items-start mb-6">
-                      <span className="text-[0.65rem] uppercase tracking-[0.2em] font-medium text-[#A49688] mb-4 inline-block">
-                        {t.category}
-                      </span>
                       <h3 className="font-serif text-[1.4rem] lg:text-[1.6rem] text-[#3E3028] leading-tight">
                         {t.name}
                       </h3>
@@ -388,7 +394,7 @@ function ServicesPage() {
                     {t.concerns && t.concerns.length > 0 && (
                       <div className="flex flex-wrap gap-2 mb-8">
                         {t.concerns.map(c => (
-                          <span key={c} className="text-[0.65rem] uppercase tracking-[0.1em] text-[#A49688] bg-[#F3EEE6]/50 border border-[#D5CCBF]/60 px-2.5 py-1 rounded-sm font-medium">
+                          <span key={c} className="text-[0.62rem] uppercase tracking-[0.1em] text-[#8A6E58] bg-[#F3EEE6] px-2.5 py-1 font-medium">
                             {c}
                           </span>
                         ))}
@@ -406,16 +412,18 @@ function ServicesPage() {
                   <Reveal key={t.id} delay={(i % 3) * 75}>
                     <Link
                       to="/services/$serviceSlug" params={{ serviceSlug: slugify(t.name) }}
-                      className="group flex flex-col bg-[#F9F6F0] border border-[#D5CCBF]/60 rounded-[2px] overflow-hidden transition-all duration-300 hover:-translate-y-[2px] hover:border-[#A49688] hover:shadow-sm h-full"
+                      className="group flex flex-col bg-white border border-[#D5CCBF]/60 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-[#A49688] hover:shadow-[0_30px_60px_rgba(62,48,40,0.14)] h-full"
                     >
-                      <div className="aspect-[4/3] bg-[#E8E1D7] border-b border-[#D5CCBF]/50 overflow-hidden">
+                      <div className="relative aspect-[4/3] bg-[#E8E1D7] overflow-hidden">
+                        <span className="absolute top-4 left-4 z-10 bg-[#F9F6F0]/90 backdrop-blur px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.16em] text-[#3E3028]">{t.category}</span>
+                        <span className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#F9F6F0]/90 text-[#3E3028] opacity-0 -translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"><ArrowUpRight className="w-4 h-4" /></span>
                         {treatmentImages[slugify(t.name)] ? (
                           <img
                             src={treatmentImages[slugify(t.name)]}
                             alt={t.name}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
@@ -437,9 +445,10 @@ function ServicesPage() {
       <section className="bg-[#F9F6F0] py-16 md:py-24 border-t border-[#D5CCBF]/30">
         <div className="mx-auto max-w-[1400px] px-6 md:px-12">
           <div className="text-center mb-12 md:mb-16">
-            <Reveal>
-              <h2 className="font-serif text-3xl md:text-4xl text-[#3E3028] mb-4">Find the Right Care for Your Concern</h2>
-              <p className="font-sans text-[#66574D] max-w-2xl mx-auto leading-relaxed">
+            <Reveal><Eyebrow center>Concern Guide</Eyebrow></Reveal>
+            <Reveal delay={100}>
+              <h2 className={`${h2Class} mb-6`}>Find the Right Care for Your <em>Concern</em></h2>
+              <p className="text-[1.05rem] text-[#66574D] max-w-2xl mx-auto leading-[1.7]">
                 Every skin and hair journey is unique. We approach each concern methodically—starting with an evaluation, exploring suitable options, and concluding with a customized plan.
               </p>
             </Reveal>
@@ -447,7 +456,7 @@ function ServicesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 lg:gap-8">
             {concernJourneys.map((journey, i) => (
-              <Reveal key={i} delay={(i % 2) * 100} className="bg-[#EDE5D8] border border-[#D5CCBF]/50 p-6 md:p-8 rounded-[2px] flex flex-col h-full hover:-translate-y-[2px] transition-transform duration-300">
+              <Reveal key={i} delay={(i % 2) * 100} className="bg-[#F3EEE6] border border-[#D5CCBF]/50 p-6 md:p-8 flex flex-col h-full transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_50px_rgba(62,48,40,0.1)]">
                 <h3 className="font-serif text-xl md:text-2xl text-[#3E3028] mb-6 border-b border-[#D5CCBF] pb-4">
                   {journey.concern}
                 </h3>
@@ -455,7 +464,7 @@ function ServicesPage() {
                 <div className="flex flex-col gap-6 flex-grow font-sans text-[0.9rem] text-[#66574D]">
 
                   <div className="flex items-start gap-4">
-                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#A49688] text-[#F9F6F0] flex items-center justify-center text-[0.65rem] font-bold mt-0.5">1</span>
+                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#3E3028] text-[#F9F6F0] flex items-center justify-center text-[0.65rem] font-bold mt-0.5">1</span>
                     <div>
                       <span className="block text-[#3E3028] font-medium mb-1.5 uppercase tracking-[0.1em] text-[0.7rem]">Assessment</span>
                       Clinic-based evaluation to identify severity and underlying causes of the condition.
@@ -463,7 +472,7 @@ function ServicesPage() {
                   </div>
 
                   <div className="flex items-start gap-4">
-                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#A49688] text-[#F9F6F0] flex items-center justify-center text-[0.65rem] font-bold mt-0.5">2</span>
+                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#3E3028] text-[#F9F6F0] flex items-center justify-center text-[0.65rem] font-bold mt-0.5">2</span>
                     <div>
                       <span className="block text-[#3E3028] font-medium mb-1.5 uppercase tracking-[0.1em] text-[0.7rem]">Possible Options</span>
                       <div className="flex flex-wrap gap-1.5 mt-2">
@@ -477,7 +486,7 @@ function ServicesPage() {
                   </div>
 
                   <div className="flex items-start gap-4">
-                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#A49688] text-[#F9F6F0] flex items-center justify-center text-[0.65rem] font-bold mt-0.5">3</span>
+                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#3E3028] text-[#F9F6F0] flex items-center justify-center text-[0.65rem] font-bold mt-0.5">3</span>
                     <div>
                       <span className="block text-[#3E3028] font-medium mb-1.5 uppercase tracking-[0.1em] text-[0.7rem]">Personalised Plan</span>
                       Your doctor formulates a precise, medically responsible plan. Suitability and results vary by individual.
@@ -494,53 +503,27 @@ function ServicesPage() {
       {/* 6. BEFORE YOUR CONSULTATION FAQ */}
       <section className="bg-[#EDE5D8] py-16 md:py-24 border-t border-[#D5CCBF]/30">
         <div className="mx-auto max-w-[900px] px-6 md:px-12">
-          <Reveal className="text-center mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl text-[#3E3028] mb-4">Before Your Consultation</h2>
-            <p className="font-sans text-[#66574D] max-w-2xl mx-auto leading-relaxed">
+          <Reveal className="text-center mb-14">
+            <Eyebrow center>FAQ</Eyebrow>
+            <h2 className={`${h2Class} mb-6`}>Before Your <em>Consultation</em></h2>
+            <p className="text-[1.05rem] text-[#66574D] max-w-2xl mx-auto leading-[1.7]">
               We want you to feel fully informed and comfortable. Here are some commonly asked questions about what happens before and during your first visit.
             </p>
           </Reveal>
-          <div className="flex flex-col">
+          <div className="flex flex-col border-t border-[#D5CCBF]/70">
             {beforeConsultationFaqs.map((faq, i) => (
               <Reveal key={i} delay={i * 50}>
-                <FAQAccordion question={faq.question} answer={faq.answer} />
+                <FAQAccordion question={faq.question} answer={faq.answer} index={i} />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 9. FINAL CONSULTATION CTA */}
-      <section className="bg-[#6A5145] py-20 md:py-24 px-6 border-t border-[#D5CCBF]/20">
-        <Reveal className="mx-auto max-w-[1400px] flex flex-col items-center text-center">
-          <p className="font-sans text-[0.65rem] uppercase tracking-[0.25em] text-[#D5CCBF] m-0 mb-6 font-medium">
-            Not Sure Where To Start?
-          </p>
-          <h2 className="font-serif font-normal text-3xl md:text-4xl lg:text-5xl text-[#F9F6F0] leading-[1.1] m-0 max-w-[48rem]">
-            Let's Discuss Your Concerns
-          </h2>
-          <p className="font-sans text-base md:text-lg text-[#D5CCBF] leading-relaxed m-0 max-w-[36rem] mt-6 mb-10">
-            Book a consultation to discuss your skin, hair or facial care needs.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center gap-5 w-full sm:w-auto">
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto flex items-center justify-center bg-[#F9F6F0] text-[#3E3028] px-8 py-3.5 text-[0.7rem] uppercase tracking-[0.15em] font-medium transition-all hover:bg-white hover:-translate-y-[2px] shadow-sm"
-            >
-              Book Consultation
-            </Link>
-            <a
-              href="https://wa.me/919112241419"
-              target="_blank"
-              rel="noreferrer"
-              className="w-full sm:w-auto flex items-center justify-center bg-transparent border border-[#D5CCBF]/40 text-[#F9F6F0] px-8 py-3.5 text-[0.7rem] uppercase tracking-[0.15em] font-medium transition-all hover:bg-white/10 hover:-translate-y-[2px]"
-            >
-              WhatsApp Us
-            </a>
-          </div>
-        </Reveal>
-      </section>
+      <CtaBand eyebrow="Not sure where to start?" title="Let's Discuss" accent="Your Concerns" text="Book a consultation to discuss your skin, hair or facial care needs.">
+        <Link to="/contact" hash="consultation-form" className={`${btnLight} w-full sm:w-auto`}>Book Consultation <ArrowUpRight className="w-4 h-4" /></Link>
+        <a href={WA} target="_blank" rel="noopener noreferrer" className={`${btnGhostLight} w-full sm:w-auto`}><MessageCircle className="w-4 h-4" /> WhatsApp Us</a>
+      </CtaBand>
     </>
   );
 }
