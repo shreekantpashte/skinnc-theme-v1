@@ -203,18 +203,20 @@ function HomePage() {
       </section>
 
       {/* ───────── TREATMENT MARQUEE ───────── */}
-      <div className="marquee-pause relative mx-3 md:mx-5 rounded-[1.25rem] md:rounded-[1.5rem] mt-3 bg-[#3E3028] text-[#EDE6DC] py-6 md:py-7 overflow-hidden" aria-label="Treatments we offer">
+      <div className="marquee-pause relative mx-3 md:mx-5 rounded-[1.25rem] md:rounded-[1.5rem] mt-3 bg-[#3E3028] text-[#EDE6DC] py-5 md:py-6 overflow-hidden" aria-label="Treatments we offer">
+        <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_4rem,#000_calc(100%-4rem),transparent)]">
         <div className="marquee-track marquee-always" style={{ ["--marquee-s" as string]: "50s" }}>
           {[0, 1].map((dup) => (
             <ul key={dup} aria-hidden={dup === 1} className="flex shrink-0 items-center">
-              {marqueeItems.map((m, i) => (
-                <li key={m} className="flex items-center whitespace-nowrap px-6 md:px-10">
-                  <span className={`font-serif text-[1.3rem] md:text-[1.7rem] transition-colors duration-300 hover:text-[#D9BFA0] ${i % 2 ? "text-outline" : ""}`}>{m}</span>
-                  <span aria-hidden="true" className="spin-slow ml-12 md:ml-20 text-[#D9BFA0] text-base">✦</span>
+              {marqueeItems.map((m) => (
+                <li key={m} className="flex items-center whitespace-nowrap">
+                  <span className="px-7 md:px-10 text-[1.02rem] md:text-[1.2rem] font-medium tracking-[-0.01em] text-[#EDE6DC]/90">{m}</span>
+                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#D9BFA0]/70" />
                 </li>
               ))}
             </ul>
           ))}
+        </div>
         </div>
       </div>
 
