@@ -1046,13 +1046,13 @@ function TreatmentDetailTemplate() {
       {/* 1. Treatment Name & 2. What It Is */}
       <main className="bg-[#EDE5D8] pt-24 pb-16 md:pt-32 md:pb-20 border-b border-[#D5CCBF]/40">
         <Reveal className="mx-auto max-w-[1200px] w-full px-6 flex flex-col items-start text-left">
-          <Link to="/services" className="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.15em] text-[#A49688] hover:text-[#3E3028] transition-colors mb-8 md:mb-12">
+          <Link to="/services" className="inline-flex items-center gap-2 text-[0.72rem] uppercase tracking-[0.15em] text-[#A49688] hover:text-[#3E3028] transition-colors mb-8 md:mb-12">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Services
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_0.85fr] gap-10 lg:gap-16 items-start w-full">
             <div className="flex flex-col">
-              <p className="text-[0.65rem] uppercase tracking-[0.2em] font-medium text-[#A49688] mb-4 inline-block">Treatment Template</p>
+              <p className="text-[0.72rem] uppercase tracking-[0.2em] font-medium text-[#A49688] mb-4 inline-block">Treatment Template</p>
               <h1 className="font-serif font-normal text-4xl md:text-5xl lg:text-6xl text-[#3E3028] leading-[1.1] mb-8">
                 {data.name}
               </h1>
@@ -1138,19 +1138,19 @@ function TreatmentDetailTemplate() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-[#D5CCBF]/50">
             <div className="flex flex-col items-center justify-center text-center p-4">
               <Clock className="w-5 h-5 text-[#A49688] mb-3" strokeWidth={1.5} />
-              <span className="text-[0.65rem] uppercase tracking-[0.15em] font-medium text-[#A49688] mb-1">Treatment Duration</span>
+              <span className="text-[0.72rem] uppercase tracking-[0.15em] font-medium text-[#A49688] mb-1">Treatment Duration</span>
               <span className="font-serif text-xl text-[#3E3028]">{data.duration}</span>
             </div>
 
             <div className="flex flex-col items-center justify-center text-center p-4">
               <Calendar className="w-5 h-5 text-[#A49688] mb-3" strokeWidth={1.5} />
-              <span className="text-[0.65rem] uppercase tracking-[0.15em] font-medium text-[#A49688] mb-1">Number of Sessions</span>
+              <span className="text-[0.72rem] uppercase tracking-[0.15em] font-medium text-[#A49688] mb-1">Number of Sessions</span>
               <span className="font-serif text-xl text-[#3E3028]">{data.sessions}</span>
             </div>
 
             <div className="flex flex-col items-center justify-center text-center p-4">
               <Activity className="w-5 h-5 text-[#A49688] mb-3" strokeWidth={1.5} />
-              <span className="text-[0.65rem] uppercase tracking-[0.15em] font-medium text-[#A49688] mb-1">Downtime</span>
+              <span className="text-[0.72rem] uppercase tracking-[0.15em] font-medium text-[#A49688] mb-1">Downtime</span>
               <span className="font-serif text-xl text-[#3E3028]">{data.downtime}</span>
             </div>
           </div>
@@ -1206,7 +1206,7 @@ function TreatmentDetailTemplate() {
       {/* 13. Book Consultation CTA */}
       <section className="mx-3 md:mx-5 rounded-[1.25rem] md:rounded-[1.5rem] mb-3 bg-[#3E3028] py-20 md:py-24 px-6">
         <Reveal className="mx-auto max-w-[1400px] flex flex-col items-center text-center">
-          <p className="font-sans text-[0.65rem] uppercase tracking-[0.25em] text-[#D5CCBF] m-0 mb-6 font-medium">
+          <p className="font-sans text-[0.72rem] uppercase tracking-[0.25em] text-[#D5CCBF] m-0 mb-6 font-medium">
             Expert Guidance
           </p>
           <h2 className="font-serif font-normal text-3xl md:text-4xl lg:text-5xl text-[#F9F6F0] leading-[1.1] m-0 max-w-[48rem]">

@@ -189,10 +189,10 @@ function HomePage() {
                     onClick={() => setCurrentSlide(index)}
                     aria-label={`Go to slide ${index + 1}`}
                     aria-current={index === currentSlide}
-                    className={`relative h-[2px] py-2 bg-clip-content transition-all duration-700 ${index === currentSlide ? "w-14 md:w-20" : "w-5 md:w-7 hover:w-9"} ${isDark ? "bg-[#F9F6F0]/30" : "bg-[#3E3028]/20"}`}
+                    className={`relative h-[2px] py-[21px] bg-clip-content transition-all duration-700 ${index === currentSlide ? "w-14 md:w-20" : "w-5 md:w-7 hover:w-9"} ${isDark ? "bg-[#F9F6F0]/30" : "bg-[#3E3028]/20"}`}
                   >
                     {index === currentSlide && (
-                      <span key={currentSlide} className={`slide-progress absolute left-0 right-0 top-2 h-[2px] ${isDark ? "bg-[#F9F6F0]" : "bg-[#3E3028]"}`} style={{ ["--slide-ms" as string]: `${SLIDE_MS}ms` }} />
+                      <span key={currentSlide} className={`slide-progress absolute left-0 right-0 top-[21px] h-[2px] ${isDark ? "bg-[#F9F6F0]" : "bg-[#3E3028]"}`} style={{ ["--slide-ms" as string]: `${SLIDE_MS}ms` }} />
                     )}
                   </button>
                 ))}
@@ -243,7 +243,7 @@ function HomePage() {
                     <CountUp to={s.n} decimals={s.d} />
                     {s.suffix && <span className="text-[#E0B04B] text-[1.4rem] align-top ml-1">{s.suffix}</span>}
                   </div>
-                  <div className="text-[0.62rem] uppercase tracking-[0.18em] text-[#A49688] mt-3">{s.label}</div>
+                  <div className="text-[0.72rem] uppercase tracking-[0.18em] text-[#A49688] mt-3">{s.label}</div>
                 </div>
               ))}
             </Reveal>
@@ -261,7 +261,7 @@ function HomePage() {
               <div className="float-y flex items-center gap-4 glass bg-white/75 rounded-2xl px-6 py-5 shadow-[0_24px_60px_rgba(62,48,40,0.15)]">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#3E3028] text-[#F9F6F0]"><Clock className="w-5 h-5" /></span>
                 <span>
-                  <span className="block text-[0.6rem] uppercase tracking-[0.2em] text-[#A49688]">Open Every Day</span>
+                  <span className="block text-[0.72rem] uppercase tracking-[0.2em] text-[#A49688]">Open Every Day</span>
                   <span className="block font-serif text-[1.35rem] text-[#3E3028] leading-tight">11 AM – 8 PM</span>
                 </span>
               </div>
@@ -297,7 +297,7 @@ function HomePage() {
                     <div className="grid transition-[grid-template-rows] duration-500 ease-out grid-rows-[1fr] md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr]">
                       <p className="overflow-hidden text-[#EDE6DC] text-[0.95rem] leading-[1.6]">{s.text}</p>
                     </div>
-                    <div className="mt-5 pt-5 border-t border-[#F9F6F0]/25 text-[0.65rem] uppercase tracking-[0.16em]">{s.cta}</div>
+                    <div className="mt-5 pt-5 border-t border-[#F9F6F0]/25 text-[0.72rem] uppercase tracking-[0.16em]">{s.cta}</div>
                   </div>
                 </Link>
               </Reveal>
@@ -419,7 +419,7 @@ function HomePage() {
             <span className="font-serif text-[4rem] leading-none text-[#3E3028]"><CountUp to={5} decimals={1} /></span>
             <span className="flex flex-col">
               <Stars className="text-[1.3rem]" />
-              <span className="text-[#66574D] text-[0.65rem] mt-2 tracking-[0.18em] uppercase">Google Rating</span>
+              <span className="text-[#66574D] text-[0.72rem] mt-2 tracking-[0.18em] uppercase">Google Rating</span>
             </span>
           </Reveal>
         </div>
@@ -437,9 +437,9 @@ function HomePage() {
                   <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#D9BFA0] to-[#8A6E58] flex items-center justify-center text-white font-serif text-lg">{r.name.charAt(0)}</div>
                   <div className="flex-grow">
                     <h3 className="text-[#3E3028] font-semibold text-[0.92rem]">{r.name}</h3>
-                    <p className="text-[#A49688] text-[0.68rem] uppercase tracking-wider mt-0.5">{r.treatment} · {r.date}</p>
+                    <p className="text-[#A49688] text-[0.72rem] uppercase tracking-wider mt-0.5">{r.treatment} · {r.date}</p>
                   </div>
-                  <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${r.name}'s review on Google`} className="text-[#A49688] hover:text-[#3E3028] transition-colors">
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${r.name}'s review on Google`} className="-m-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#A49688] hover:text-[#3E3028] transition-colors">
                     <ArrowUpRight className="w-5 h-5" />
                   </a>
                 </div>
@@ -491,7 +491,7 @@ function HomePage() {
                 <div key={label} className="group glass rounded-2xl p-6 transition-colors duration-300 hover:bg-white">
                   <div className="flex items-center gap-3 mb-3">
                     <Icon className="w-4 h-4 text-[#A49688] transition-transform duration-300 group-hover:scale-110 group-hover:text-[#3E3028]" />
-                    <h3 className="text-[0.65rem] uppercase tracking-[0.16em] text-[#A49688] font-medium">{label}</h3>
+                    <h3 className="text-[0.72rem] uppercase tracking-[0.16em] text-[#A49688] font-medium">{label}</h3>
                   </div>
                   <p className="text-[#3E3028] text-[0.95rem] leading-[1.65]">{body}</p>
                 </div>

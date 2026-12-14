@@ -45,6 +45,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "SkinnĆ Aesthetics Clinic" },
+      { title: "SkinnĆ Aesthetics Clinic" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -96,7 +97,19 @@ function SiteHeader() {
   // Mobile navigation classes
   const mobLinkBase = "group relative flex flex-col items-center rounded-full px-6 py-2 text-[1.15rem] text-[#3E3028] [&.is-active]:bg-white/80 transition-transform duration-300 hover:-translate-y-[2px]";
 
+  // Lock page scroll behind the open menu; Escape closes it
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.dataset["menu"] = "open";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; delete document.documentElement.dataset["menu"]; window.removeEventListener("keydown", onKey); };
+  }, [menuOpen]);
+
   return (
+    <>
     <header className={`sticky top-0 z-50 w-full px-3 md:px-5 pt-3 transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] ${hidden && !menuOpen ? "-translate-y-[120%]" : "translate-y-0"}`}>
       {/* Reading progress (CSS scroll timeline; hidden where unsupported) */}
       <span aria-hidden="true" className="scroll-progress absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-[#A49688] via-[#8A6E58] to-[#3E3028] scale-x-0" />
@@ -136,7 +149,9 @@ function SiteHeader() {
         {/* Mobile Menu Toggle */}
         <button
           className="md:hidden relative z-50 p-2 flex flex-col justify-center items-center gap-1.5 w-12 h-12 rounded-full bg-white/70"
-          aria-label="Toggle Navigation"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           <span className={`block w-6 h-[1.5px] bg-[#3E3028] transition-transform duration-300 origin-center ${menuOpen ? 'rotate-45 translate-y-[7.5px]' : ''}`}></span>
@@ -145,9 +160,10 @@ function SiteHeader() {
         </button>
 
       </div>
+    </header>
 
-      {/* MOBILE MENU OVERLAY */}
-      <div className={`glass fixed left-3 right-3 top-[84px] bottom-3 rounded-[1.25rem] bg-white/80 z-40 flex flex-col items-center pt-12 gap-8 transition-all duration-500 md:hidden ${menuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"}`}>
+      {/* MOBILE MENU OVERLAY: outside the header, whose slide transform would trap a fixed panel */}
+      <div id="mobile-menu" inert={!menuOpen} className={`glass fixed left-3 right-3 top-[84px] bottom-3 rounded-[1.25rem] bg-[#F9F6F0]/95 z-40 flex flex-col items-center pt-12 overflow-y-auto gap-8 transition-all duration-500 md:hidden ${menuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"}`}>
         <nav className="flex flex-col items-center gap-3" aria-label="Mobile navigation" onClick={() => setMenuOpen(false)}>
           <Link to="/" activeProps={{ className: "is-active" }} className={mobLinkBase} activeOptions={{ exact: true }}>
             <span className={navTextBase}>Home</span><span className={navLineBase}></span>
@@ -167,12 +183,12 @@ function SiteHeader() {
           <a href="https://wa.me/919112241419" target="_blank" rel="noreferrer" className="text-[0.95rem] text-[#66574D] hover:text-[#3E3028] transition-colors">
             WhatsApp: 9112241419
           </a>
-          <a href="/contact" className="flex items-center justify-center rounded-full bg-[#3E3028] text-[#F9F6F0] px-8 h-12 w-full max-w-[260px] text-[0.95rem] font-medium hover:bg-[#1a120f] transition-all hover:shadow-md">
+          <a href="/contact#consultation-form" onClick={() => setMenuOpen(false)} className="flex items-center justify-center rounded-full bg-[#3E3028] text-[#F9F6F0] px-8 h-12 w-full max-w-[260px] text-[0.95rem] font-medium hover:bg-[#1a120f] transition-all hover:shadow-md">
              Book Consultation
           </a>
         </div>
       </div>
-    </header>
+    </>
   );
 }
 
@@ -191,7 +207,7 @@ function SiteFooter() {
           <div className="flex flex-col items-start">
             <Link to="/" className="inline-flex flex-col items-start gap-[2px] mb-6 text-[#F9F6F0] hover:-translate-y-[1px] transition-transform duration-300" aria-label="SkinnĆ Aesthetics Clinic, home">
               <span className="font-serif text-[1.6rem] md:text-[1.75rem] tracking-tight leading-none">SkinnĆ</span>
-              <span className="text-[0.6rem] uppercase tracking-[0.3em] font-medium text-[#D5CCBF]">Aesthetics Clinic</span>
+              <span className="text-[0.72rem] uppercase tracking-[0.3em] font-medium text-[#D5CCBF]">Aesthetics Clinic</span>
             </Link>
             <p className="text-[#D5CCBF] text-[0.8rem] uppercase tracking-[0.15em] mb-4 font-medium">
               Skin • Hair • Facials
@@ -310,9 +326,9 @@ function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with SkinnĆ Aesthetics Clinic on WhatsApp"
-      className="group fixed bottom-5 right-5 md:bottom-8 md:right-8 z-[60] flex items-center gap-3"
+      className="group fixed bottom-5 right-5 md:bottom-8 md:right-8 z-[60] [html[data-menu=open]_&]:hidden flex items-center gap-3"
     >
-      <span className="hidden md:block pointer-events-none translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 bg-[#F9F6F0] text-[#3E3028] text-[0.65rem] uppercase tracking-[0.14em] px-4 py-2 shadow-lg border border-[#D5CCBF]/60">
+      <span className="hidden md:block pointer-events-none translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 bg-[#F9F6F0] text-[#3E3028] text-[0.72rem] uppercase tracking-[0.14em] px-4 py-2 shadow-lg border border-[#D5CCBF]/60">
         Chat with us
       </span>
       <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition-transform duration-300 group-hover:scale-110">

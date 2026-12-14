@@ -100,7 +100,7 @@ function AboutPage() {
             <Reveal variant="clip" className="relative aspect-[3.5/4] overflow-hidden rounded-[1.25rem]">
               <img src="/images/founder/founder1.webp" alt="Aishwarya Kishor Mali, Founder of SkinnĆ Aesthetics Clinic" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#1A1512]/80 to-transparent">
-                <span className="text-[0.65rem] uppercase tracking-[0.2em] text-[#EDE6DC]">Founder, SkinnĆ</span>
+                <span className="text-[0.72rem] uppercase tracking-[0.2em] text-[#EDE6DC]">Founder, SkinnĆ</span>
               </div>
             </Reveal>
           </div>

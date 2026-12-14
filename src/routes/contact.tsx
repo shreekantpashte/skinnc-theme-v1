@@ -34,7 +34,7 @@ function useOpenNow() {
 }
 
 const inputClass = "w-full rounded-2xl bg-white/80 border border-[#D5CCBF] px-4 py-3.5 text-[#3E3028] text-[0.95rem] outline-none transition-all duration-300 placeholder-[#A49688]/60 hover:border-[#A49688] focus:border-[#3E3028] focus:shadow-[0_0_0_4px_rgba(62,48,40,0.08)]";
-const labelClass = "text-[0.68rem] uppercase tracking-[0.15em] text-[#3E3028] font-medium";
+const labelClass = "text-[0.72rem] uppercase tracking-[0.15em] text-[#3E3028] font-medium";
 
 function ContactPage() {
   const openNow = useOpenNow();
@@ -100,7 +100,7 @@ function ContactPage() {
     <>
       <PageHero eyebrow="Get in Touch" title="Let's Talk" subtitle="Have a question or ready to discuss your skin, hair or facial care needs?">
         {openNow !== null && (
-          <span className="inline-flex items-center gap-3 rounded-full border border-[#F9F6F0]/25 bg-[#F9F6F0]/10 backdrop-blur px-5 py-2.5 text-[0.65rem] uppercase tracking-[0.18em] text-[#EDE6DC]">
+          <span className="inline-flex items-center gap-3 rounded-full border border-[#F9F6F0]/25 bg-[#F9F6F0]/10 backdrop-blur px-5 py-2.5 text-[0.72rem] uppercase tracking-[0.18em] text-[#EDE6DC]">
             <span className="relative flex h-2.5 w-2.5">
               {openNow && <span className="ping-soft absolute inset-0 rounded-full bg-[#4ADE80]" />}
               <span className={`relative h-2.5 w-2.5 rounded-full ${openNow ? "bg-[#4ADE80]" : "bg-[#A49688]"}`} />
@@ -126,7 +126,7 @@ function ContactPage() {
                   <ArrowUpRight className="hidden sm:block w-4 h-4 text-[#A49688] transition-all duration-500 group-hover:text-[#F9F6F0] group-hover:rotate-45" />
                 </div>
                 <div>
-                  <span className="block text-[0.62rem] uppercase tracking-[0.18em] text-[#A49688] mb-1.5 group-hover:text-[#D5CCBF] transition-colors">{label}</span>
+                  <span className="block text-[0.72rem] uppercase tracking-[0.18em] text-[#A49688] mb-1.5 group-hover:text-[#D5CCBF] transition-colors">{label}</span>
                   <span className="block text-[0.9rem] md:text-[1rem] font-medium text-[#3E3028] [overflow-wrap:anywhere] group-hover:text-[#F9F6F0] transition-colors">{value}</span>
                 </div>
               </a>
@@ -148,11 +148,11 @@ function ContactPage() {
 
             <Reveal delay={300} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="glass rounded-2xl p-6">
-                <div className="flex items-center gap-3 mb-3"><MapPin className="w-4 h-4 text-[#A49688]" /><h3 className="text-[0.65rem] uppercase tracking-[0.16em] text-[#A49688] font-medium">Address</h3></div>
+                <div className="flex items-center gap-3 mb-3"><MapPin className="w-4 h-4 text-[#A49688]" /><h3 className="text-[0.72rem] uppercase tracking-[0.16em] text-[#A49688] font-medium">Address</h3></div>
                 <p className="text-[#3E3028] text-[0.95rem] leading-[1.65]">Shop No. 101, 102, 1st Floor,<br />L Axis, Moshi Pradhikaran,<br />Spine Road, Moshi,<br />Maharashtra 411070</p>
               </div>
               <div className="glass rounded-2xl p-6">
-                <div className="flex items-center gap-3 mb-3"><Clock className="w-4 h-4 text-[#A49688]" /><h3 className="text-[0.65rem] uppercase tracking-[0.16em] text-[#A49688] font-medium">Opening Hours</h3></div>
+                <div className="flex items-center gap-3 mb-3"><Clock className="w-4 h-4 text-[#A49688]" /><h3 className="text-[0.72rem] uppercase tracking-[0.16em] text-[#A49688] font-medium">Opening Hours</h3></div>
                 <p className="text-[#3E3028] text-[0.95rem] leading-[1.65]">Monday – Sunday<br />11:00 AM – 8:00 PM</p>
               </div>
             </Reveal>

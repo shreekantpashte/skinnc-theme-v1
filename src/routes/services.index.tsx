@@ -370,7 +370,7 @@ function ServicesPage() {
             <div className="text-center py-24 md:py-32 flex flex-col items-center justify-center bg-[#F9F6F0] border border-[#d8cec0] rounded-2xl shadow-sm">
               <p className="text-[#3E3028] font-serif text-2xl md:text-3xl mb-4">No treatments found</p>
               <p className="text-[#66574D] font-sans text-base mb-8 max-w-md">Try changing your search or filters.</p>
-              <button onClick={clearFilters} className="text-[0.65rem] uppercase tracking-[0.15em] text-[#66574D] border-b border-[#D5CCBF] hover:border-[#3E3028] hover:text-[#3E3028] pb-1 transition-colors">
+              <button onClick={clearFilters} className="text-[0.72rem] uppercase tracking-[0.15em] text-[#66574D] border-b border-[#D5CCBF] hover:border-[#3E3028] hover:text-[#3E3028] pb-1 transition-colors">
                 Clear Filters
               </button>
             </div>
@@ -393,7 +393,7 @@ function ServicesPage() {
                     {t.concerns && t.concerns.length > 0 && (
                       <div className="flex flex-wrap gap-2 mb-8">
                         {t.concerns.map(c => (
-                          <span key={c} className="rounded-full text-[0.62rem] uppercase tracking-[0.1em] text-[#8A6E58] bg-[#F3EEE6] px-2.5 py-1 font-medium">
+                          <span key={c} className="rounded-full text-[0.72rem] uppercase tracking-[0.1em] text-[#8A6E58] bg-[#F3EEE6] px-2.5 py-1 font-medium">
                             {c}
                           </span>
                         ))}
@@ -401,7 +401,7 @@ function ServicesPage() {
                     )}
 
                     <div className="flex items-center justify-between text-[#A49688] group-hover:text-[#3E3028] transition-colors duration-300 mt-auto pt-6 border-t border-[#D5CCBF]/40">
-                      <span className="text-[0.65rem] uppercase tracking-[0.15em] font-medium">Explore Details</span>
+                      <span className="text-[0.72rem] uppercase tracking-[0.15em] font-medium">Explore Details</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </div>
                   </div>
@@ -414,7 +414,7 @@ function ServicesPage() {
                       className="group flex flex-col glass bg-white/70 p-2.5 rounded-[1.25rem] overflow-hidden transition-all duration-500 shadow-[0_2px_8px_rgba(62,48,40,0.04)] hover:-translate-y-3 hover:bg-white hover:shadow-[0_40px_70px_-24px_rgba(62,48,40,0.35),0_12px_24px_-12px_rgba(62,48,40,0.15)] h-full"
                     >
                       <div className="relative aspect-[4/3] bg-[#E8E1D7] overflow-hidden rounded-[1rem]">
-                        <span className="absolute top-4 left-4 z-10 rounded-full bg-[#F9F6F0]/90 backdrop-blur px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.16em] text-[#3E3028]">{t.category}</span>
+                        <span className="absolute top-4 left-4 z-10 rounded-full bg-[#F9F6F0]/90 backdrop-blur px-3 py-1.5 text-[0.72rem] uppercase tracking-[0.16em] text-[#3E3028]">{t.category}</span>
                         <span className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#F9F6F0]/90 text-[#3E3028] opacity-0 -translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"><ArrowUpRight className="w-4 h-4" /></span>
                         {treatmentImages[slugify(t.name)] ? (
                           <img
@@ -426,7 +426,7 @@ function ServicesPage() {
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
-                            <span className="text-[0.65rem] uppercase tracking-[0.18em] text-[#A49688] font-medium">Treatment Image</span>
+                            <span className="text-[0.72rem] uppercase tracking-[0.18em] text-[#A49688] font-medium">Treatment Image</span>
                           </div>
                         )}
                       </div>
@@ -463,7 +463,7 @@ function ServicesPage() {
                 <div className="flex flex-col gap-6 flex-grow font-sans text-[0.9rem] text-[#66574D]">
 
                   <div className="flex items-start gap-4">
-                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#3E3028] text-[#F9F6F0] flex items-center justify-center text-[0.65rem] font-bold mt-0.5">1</span>
+                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#3E3028] text-[#F9F6F0] flex items-center justify-center text-[0.72rem] font-bold mt-0.5">1</span>
                     <div>
                       <span className="block text-[#3E3028] font-medium mb-1.5 uppercase tracking-[0.1em] text-[0.7rem]">Assessment</span>
                       Clinic-based evaluation to identify severity and underlying causes of the condition.
@@ -471,7 +471,7 @@ function ServicesPage() {
                   </div>
 
                   <div className="flex items-start gap-4">
-                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#3E3028] text-[#F9F6F0] flex items-center justify-center text-[0.65rem] font-bold mt-0.5">2</span>
+                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#3E3028] text-[#F9F6F0] flex items-center justify-center text-[0.72rem] font-bold mt-0.5">2</span>
                     <div>
                       <span className="block text-[#3E3028] font-medium mb-1.5 uppercase tracking-[0.1em] text-[0.7rem]">Possible Options</span>
                       <div className="flex flex-wrap gap-1.5 mt-2">
@@ -485,7 +485,7 @@ function ServicesPage() {
                   </div>
 
                   <div className="flex items-start gap-4">
-                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#3E3028] text-[#F9F6F0] flex items-center justify-center text-[0.65rem] font-bold mt-0.5">3</span>
+                    <span className="w-5 h-5 shrink-0 rounded-full bg-[#3E3028] text-[#F9F6F0] flex items-center justify-center text-[0.72rem] font-bold mt-0.5">3</span>
                     <div>
                       <span className="block text-[#3E3028] font-medium mb-1.5 uppercase tracking-[0.1em] text-[0.7rem]">Personalised Plan</span>
                       Your doctor formulates a precise, medically responsible plan. Suitability and results vary by individual.
