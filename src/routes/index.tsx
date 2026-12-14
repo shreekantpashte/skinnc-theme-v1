@@ -69,7 +69,7 @@ const instagramVideos = [
 
 const btnDark = "shine inline-flex items-center justify-center gap-2 border border-[#3E3028] bg-[#3E3028] text-[#F9F6F0] px-9 py-[1.1rem] text-[0.7rem] uppercase tracking-[0.14em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(62,48,40,0.25)]";
 const btnOutline = "inline-flex items-center justify-center gap-2 border border-[#3E3028] bg-transparent text-[#3E3028] px-9 py-[1.1rem] text-[0.7rem] uppercase tracking-[0.14em] transition-all duration-300 hover:bg-[#3E3028] hover:text-[#F9F6F0]";
-const h2 = "font-serif text-[2.4rem] md:text-[3rem] lg:text-[3.6rem] leading-[1.05] text-[#3E3028] font-normal tracking-tight";
+const h2 = "font-serif text-[2.2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.1] text-[#3E3028] font-normal tracking-tight";
 
 function Eyebrow({ children, center = false, light = false }: { children: ReactNode; center?: boolean; light?: boolean }) {
   const line = `h-[1px] w-8 md:w-12 ${light ? "bg-[#D5CCBF]/50" : "bg-[#A49688]"}`;
@@ -149,7 +149,7 @@ function HomePage() {
               <span className={`text-[0.65rem] tracking-[0.3em] uppercase ${isDark ? "text-[#EDE6DC]" : "text-[#66574D]"}`}>SkinnĆ Aesthetics Clinic · Moshi</span>
             </div>
 
-            <h1 key={`h-${currentSlide}`} className={`font-serif text-[3rem] md:text-[4.25rem] lg:text-[5.5rem] leading-[0.98] mb-8 font-normal tracking-tight ${textPrimary}`}>
+            <h1 key={`h-${currentSlide}`} className={`font-serif text-[2.6rem] md:text-[3.75rem] lg:text-[4.75rem] leading-[1.05] mb-8 font-normal tracking-tight ${textPrimary}`}>
               <SplitWords text={slide.headline} delay={150} />
             </h1>
 
@@ -219,9 +219,9 @@ function HomePage() {
           {[0, 1].map((dup) => (
             <ul key={dup} aria-hidden={dup === 1} className="flex shrink-0 items-center">
               {marqueeItems.map((m) => (
-                <li key={m} className="flex items-center font-serif italic text-[1.6rem] md:text-[2.1rem] whitespace-nowrap px-6 md:px-10">
+                <li key={m} className="flex items-center font-serif text-[1.3rem] md:text-[1.7rem] font-light whitespace-nowrap px-6 md:px-10">
                   {m}
-                  <span aria-hidden="true" className="ml-12 md:ml-20 text-[#A49688] not-italic text-base">✦</span>
+                  <span aria-hidden="true" className="ml-12 md:ml-20 text-[#A49688] text-base">✦</span>
                 </li>
               ))}
             </ul>
@@ -305,7 +305,7 @@ function HomePage() {
                     <ArrowUpRight className="w-5 h-5" />
                   </span>
                   <div className="absolute inset-x-0 bottom-0 p-7 lg:p-9 text-[#F9F6F0]">
-                    <h3 className="font-serif text-[2.2rem] lg:text-[2.6rem] leading-none mb-4">{s.title}</h3>
+                    <h3 className="font-serif text-[1.9rem] lg:text-[2.2rem] leading-none mb-4">{s.title}</h3>
                     <div className="grid transition-[grid-template-rows] duration-500 ease-out grid-rows-[1fr] md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr]">
                       <p className="overflow-hidden text-[#EDE6DC] text-[0.95rem] leading-[1.6]">{s.text}</p>
                     </div>
@@ -341,9 +341,9 @@ function HomePage() {
               >
                 <img src={f.img} alt={f.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1A1512]/90 via-[#1A1512]/30 to-[#1A1512]/10" />
-                <span className="absolute top-6 left-6 font-serif text-[3rem] leading-none text-[#F9F6F0]/30 transition-colors duration-500 group-hover:text-[#F9F6F0]/80">0{i + 1}</span>
+                <span className="absolute top-6 left-6 text-[0.8rem] font-medium tracking-[0.2em] text-[#F9F6F0]/60 transition-colors duration-500 group-hover:text-[#F9F6F0]/80">0{i + 1}</span>
                 <div className="absolute inset-x-0 bottom-0 p-7 text-[#F9F6F0]">
-                  <h3 className="font-serif text-[1.9rem] leading-[1.05] mb-3">{f.title}</h3>
+                  <h3 className="font-serif text-[1.6rem] leading-[1.1] mb-3">{f.title}</h3>
                   {/* Collapsed (0fr) on desktop until hover so every title sits on the same baseline */}
                   <div className="grid grid-rows-[1fr] lg:grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-500">
                     <p className="overflow-hidden max-w-sm text-[#EDE6DC] text-[0.95rem] leading-[1.6] lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-500 delay-150">{f.text}</p>
@@ -379,7 +379,7 @@ function HomePage() {
           <div className="w-full lg:w-[55%]">
             <Reveal><Eyebrow light>Our Approach</Eyebrow></Reveal>
             <Reveal delay={100}>
-              <h2 className="font-serif text-[2.4rem] md:text-[3rem] lg:text-[3.6rem] leading-[1.05] mb-6 font-normal tracking-tight">
+              <h2 className="font-serif text-[2.2rem] md:text-[2.75rem] lg:text-[3.25rem] leading-[1.1] mb-6 font-normal tracking-tight">
                 A Clinical Approach to <em className="!text-[#D9BFA0]">Aesthetics</em>
               </h2>
             </Reveal>
@@ -394,9 +394,9 @@ function HomePage() {
                 <Reveal key={a.title} delay={i * 80}>
                   <li className="group relative py-8 lg:py-10 border-b border-[#F9F6F0]/15 flex gap-6 sm:gap-10 cursor-default">
                     <span aria-hidden="true" className="absolute left-0 bottom-[-1px] h-[1px] w-full origin-left scale-x-0 bg-[#D9BFA0] transition-transform duration-700 group-hover:scale-x-100" />
-                    <span className="font-serif text-[1.4rem] text-[#A49688] shrink-0 transition-colors duration-300 group-hover:text-[#D9BFA0]">0{i + 1}</span>
+                    <span className="text-[0.8rem] font-medium tracking-[0.1em] mt-2 text-[#A49688] shrink-0 transition-colors duration-300 group-hover:text-[#D9BFA0]">0{i + 1}</span>
                     <div className="transition-transform duration-500 group-hover:translate-x-2">
-                      <h3 className="font-serif text-[1.6rem] lg:text-[1.9rem] leading-tight mb-2">{a.title}</h3>
+                      <h3 className="font-serif text-[1.35rem] lg:text-[1.55rem] leading-tight mb-2">{a.title}</h3>
                       <p className="text-[#D5CCBF] text-[0.95rem] lg:text-[1rem] leading-[1.7] max-w-lg">{a.text}</p>
                     </div>
                   </li>
@@ -430,7 +430,7 @@ function HomePage() {
                 {reviews.map((r) => (
                   <article key={r.name} className="w-[85vw] sm:w-[26rem] shrink-0 bg-white border border-[#D5CCBF]/50 p-8 lg:p-10 flex flex-col transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_rgba(62,48,40,0.12)]">
                     <div className="flex items-center justify-between mb-6">
-                      <span className="font-serif text-[4.5rem] leading-[0.5] text-[#D5CCBF] h-8">“</span>
+                      <span className="font-serif text-[3.5rem] leading-[0.6] text-[#D5CCBF] h-8">“</span>
                       <Stars className="text-sm" />
                     </div>
                     <p className="text-[#66574D] text-[0.98rem] leading-[1.75] mb-8 line-clamp-6 flex-grow">{r.text}</p>
@@ -523,7 +523,7 @@ function HomePage() {
         <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
           <Reveal><Eyebrow center light>Ready to get started?</Eyebrow></Reveal>
           <Reveal delay={100}>
-            <h2 className="font-serif text-[2.8rem] md:text-[4.5rem] lg:text-[5.25rem] leading-[1] text-[#F9F6F0] mb-8 font-normal tracking-tight">
+            <h2 className="font-serif text-[2.4rem] md:text-[3.75rem] lg:text-[4.25rem] leading-[1.08] text-[#F9F6F0] mb-8 font-normal tracking-tight">
               Let's Talk About <em className="!text-[#D9BFA0]">Your Concerns</em>
             </h2>
           </Reveal>

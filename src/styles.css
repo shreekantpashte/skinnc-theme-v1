@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss" source(none);
 @source "../src";
@@ -6,7 +6,7 @@
 
 @theme inline {
   --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --font-serif: "Manrope", "Helvetica Neue", Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--surface);
@@ -293,9 +293,9 @@
 html { scroll-behavior: smooth; }
 ::selection { background: #3E3028; color: #F9F6F0; }
 
-/* Cormorant runs small next to Manrope; nudge serif headings up and tighten them */
-.font-serif { font-size-adjust: 0.5; font-weight: 500; letter-spacing: -0.01em; }
-.font-serif em, em.serif-accent { font-style: italic; font-weight: 400; color: #8A6E58; }
+/* Headings stay in Manrope; the highlighted word is set apart by colour only */
+.font-serif { letter-spacing: -0.02em; }
+.font-serif em { font-style: normal; color: #8A6E58; }
 
 /* Scroll reveal (see components/motion.tsx) */
 .reveal { opacity: 0; transform: translateY(36px); filter: blur(6px); transition: opacity 900ms cubic-bezier(.2,.7,.2,1), transform 900ms cubic-bezier(.2,.7,.2,1), filter 900ms ease; }
