@@ -276,7 +276,7 @@ function ServicesPage() {
           <div className="glass bg-white/75 rounded-2xl overflow-visible shadow-[0_12px_40px_rgba(62,48,40,0.1)] focus-within:border-[#3E3028] focus-within:shadow-[0_8px_24px_rgba(62,48,40,0.1)] flex flex-col md:flex-row items-stretch md:items-center justify-between min-h-[56px] relative z-20 transition-all">
 
             {/* Desktop Left: Search */}
-            <div className="relative flex-[1] min-w-[280px] h-[56px] flex items-center border-b md:border-b-0 md:border-r border-[#d8cec0]">
+            <div className="relative shrink-0 md:shrink md:flex-1 md:min-w-[280px] h-[56px] flex items-center border-b md:border-b-0 md:border-r border-[#d8cec0]">
               <Search className="absolute left-5 w-4 h-4 text-[#A49688]" strokeWidth={2} />
               <input
                 placeholder="Search treatments, concerns..."
@@ -285,7 +285,7 @@ function ServicesPage() {
                 className="w-full h-full bg-transparent text-[#3E3028] pl-12 pr-12 text-[0.95rem] focus:outline-none placeholder-[#A49688]/80 font-sans tracking-wide"
               />
               {search && (
-                <button onClick={() => setSearch("")} className="absolute right-4 text-[#A49688] hover:text-[#3E3028] p-1">
+                <button onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-2 flex h-11 w-11 items-center justify-center text-[#A49688] hover:text-[#3E3028]">
                   <X className="w-4 h-4" />
                 </button>
               )}
