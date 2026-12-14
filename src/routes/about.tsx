@@ -24,11 +24,11 @@ const philosophy = [
 
 // category slugs match services.index.tsx's slugify(category)
 const focusAreas = [
-  { title: "Skin Concerns", category: "skin-concerns", img: "/images/services/treatments/acne-marks.png", text: "Acne, acne marks, acne scars, pigmentation, dull skin, uneven skin tone and uneven skin texture." },
-  { title: "Skin Treatments", category: "skin-treatments", img: "/images/services/treatments/hydrafacial.png", text: "Brightening treatments, chemical peels, Hydrafacial, Carbon Facial, Fire & Ice Facial, OxyGeneo Facial, and Foaming & Enzyme Facial." },
-  { title: "Laser & Light", category: "laser-light", img: "/images/services/treatments/laser-hair-reduction.png", text: "Laser Hair Reduction and IPL." },
-  { title: "Hair & Scalp", category: "hair-scalp", img: "/images/services/treatments/hair-fall-hair-thinning.png", text: "Hair fall / hair thinning, GFC, PRP and dandruff / scalp care." },
-  { title: "Doctor-Led Treatments", category: "doctor-led-treatments", img: "/images/services/treatments/medical-consultation.png", text: "GFC, PRP, IV Treatments and Medical Consultation." },
+  { title: "Skin Concerns", category: "skin-concerns", img: "/images/services/treatments/acne-marks.webp", text: "Acne, acne marks, acne scars, pigmentation, dull skin, uneven skin tone and uneven skin texture." },
+  { title: "Skin Treatments", category: "skin-treatments", img: "/images/services/treatments/hydrafacial.webp", text: "Brightening treatments, chemical peels, Hydrafacial, Carbon Facial, Fire & Ice Facial, OxyGeneo Facial, and Foaming & Enzyme Facial." },
+  { title: "Laser & Light", category: "laser-light", img: "/images/services/treatments/laser-hair-reduction.webp", text: "Laser Hair Reduction and IPL." },
+  { title: "Hair & Scalp", category: "hair-scalp", img: "/images/services/treatments/hair-fall-hair-thinning.webp", text: "Hair fall / hair thinning, GFC, PRP and dandruff / scalp care." },
+  { title: "Doctor-Led Treatments", category: "doctor-led-treatments", img: "/images/services/treatments/medical-consultation.webp", text: "GFC, PRP, IV Treatments and Medical Consultation." },
 ];
 
 const whyUs = [
@@ -43,7 +43,7 @@ function AboutPage() {
   return (
     <>
       <PageHero
-        image="/images/about/about-hero.png"
+        image="/images/about/about-hero.webp"
         eyebrow="Our Philosophy"
         title="About SkinnĆ"
         subtitle="A closer look at who we are, our approach to care, and the people behind SkinnĆ."
@@ -56,7 +56,7 @@ function AboutPage() {
           <div className="relative">
             <div aria-hidden="true" className="absolute -inset-4 md:-inset-6 rounded-[1.5rem] border border-[#D5CCBF] translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6" />
             <Reveal variant="clip" className="relative aspect-[3.5/4] overflow-hidden rounded-[1.25rem] bg-[#E8E1D7]">
-              <img src="/images/about/our-story.png" alt="Our Story - SkinnĆ Aesthetics Clinic" loading="lazy" decoding="async" className="w-full h-full object-cover parallax-img" />
+              <img src="/images/about/our-story.webp" alt="Our Story - SkinnĆ Aesthetics Clinic" loading="lazy" decoding="async" className="w-full h-full object-cover parallax-img" />
             </Reveal>
           </div>
 
@@ -98,7 +98,7 @@ function AboutPage() {
 
           <div className="order-1 md:order-2 md:sticky md:top-28">
             <Reveal variant="clip" className="relative aspect-[3.5/4] overflow-hidden rounded-[1.25rem]">
-              <img src="/images/founder/founder1.png" alt="Aishwarya Kishor Mali, Founder of SkinnĆ Aesthetics Clinic" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              <img src="/images/founder/founder1.webp" alt="Aishwarya Kishor Mali, Founder of SkinnĆ Aesthetics Clinic" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#1A1512]/80 to-transparent">
                 <span className="text-[0.65rem] uppercase tracking-[0.2em] text-[#EDE6DC]">Founder, SkinnĆ</span>
               </div>
@@ -126,7 +126,6 @@ function AboutPage() {
                     <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D5CCBF] text-[#8A6E58] transition-colors duration-500 group-hover:border-[#F9F6F0]/30 group-hover:text-[#D9BFA0]">
                       <Icon className="w-5 h-5" strokeWidth={1.5} />
                     </span>
-                    <span className="text-[0.7rem] tracking-[0.2em] text-[#A49688] transition-colors duration-500 group-hover:text-[#D9BFA0]">0{i + 1}</span>
                   </div>
                   <h3 className="relative font-serif text-[1.3rem] leading-tight text-[#3E3028] mb-4 transition-colors duration-500 group-hover:text-[#F9F6F0]">{title}</h3>
                   <p className="relative text-[0.93rem] text-[#66574D] leading-[1.7] transition-colors duration-500 group-hover:text-[#D5CCBF]">{text}</p>

@@ -23,25 +23,25 @@ const GOOGLE_REVIEWS =
   "https://www.google.com/search?client=ms-android-samsung-rvo1&hs=B17&sca_esv=3cb11f4b13d19c80&hl=en-IN&cs=1&sxsrf=APpeQnvXmjpZrT65UvJzHc1isRE2evwSIg:1786964433377&kgmid=/g/11zwm_bhjf&q=Skinn+C+Aesthetics+Clinic&shem=epsd1,ltae,rimspwouoe&shndl=30&source=sh/x/loc/act/m1/4&kgs=0432089d2a20b227&utm_source=epsd1,ltae,rimspwouoe,sh/x/loc/act/m1/4";
 
 const slides = [
-  { src: "/images/hero/hero-01.jpg", theme: "dark", headline: "Personalised Skin, Hair & Aesthetic Care", subheadline: "A modern clinic focused on understanding individual concerns and recommending treatments based on assessment, suitability, and realistic expectations." },
-  { src: "/images/hero/hero-02.jpg", theme: "light", headline: "Educational & Clear Guidance", subheadline: "We believe in transparent communication, taking the time to thoroughly explain each treatment so you know exactly what to expect from your care plan." },
-  { src: "/images/hero/hero-03.jpg", theme: "dark", headline: "Clinical Responsibility First", subheadline: "Every recommendation is made with your well-being at the forefront, prioritising safety, proven methods, and outcomes you can trust." },
-  { src: "/images/hero/hero-04.jpg", theme: "light", headline: "Premium Yet Approachable", subheadline: "Experience a welcoming, elevated environment where advanced aesthetics meet thoughtful, personal attention focused entirely on your needs." },
+  { src: "/images/hero/hero-01.webp", theme: "dark", headline: "Personalised Skin, Hair & Aesthetic Care", subheadline: "A modern clinic focused on understanding individual concerns and recommending treatments based on assessment, suitability, and realistic expectations." },
+  { src: "/images/hero/hero-02.webp", theme: "light", headline: "Educational & Clear Guidance", subheadline: "We believe in transparent communication, taking the time to thoroughly explain each treatment so you know exactly what to expect from your care plan." },
+  { src: "/images/hero/hero-03.webp", theme: "dark", headline: "Clinical Responsibility First", subheadline: "Every recommendation is made with your well-being at the forefront, prioritising safety, proven methods, and outcomes you can trust." },
+  { src: "/images/hero/hero-04.webp", theme: "light", headline: "Premium Yet Approachable", subheadline: "Experience a welcoming, elevated environment where advanced aesthetics meet thoughtful, personal attention focused entirely on your needs." },
 ];
 
 const marqueeItems = ["Hydrafacial", "Chemical Peels", "Laser Hair Reduction", "PRP Hair Treatment", "Carbon Facial", "Pigmentation", "OxyGeneo Facial", "Acne Care", "IPL", "Fire & Ice Facial", "GFC", "IV Treatments"];
 
 const services = [
-  { title: "Skin", img: "/images/services/skin-care.png", category: "skin", cta: "Explore Skin Treatments", text: "Responsible aesthetics to address specific Skin Concerns and deliver comprehensive Skin Treatments for overall skin health." },
-  { title: "Hair", img: "/images/services/hair-care.png", category: "hair", cta: "Explore Hair Treatments", text: "Carefully assessed Hair & Scalp treatments focused on managing hair fall, promoting growth, and restoring clinical balance." },
-  { title: "Aesthetic Care", img: "/images/services/aesthetic-care.png", category: "doctor-led-treatments", cta: "Explore Aesthetic Care", text: "Premium Doctor-Led Treatments, Laser therapies, and advanced aesthetic care designed to safely enhance and rejuvenate." },
+  { title: "Skin", img: "/images/services/skin-care.webp", category: "skin", cta: "Explore Skin Treatments", text: "Responsible aesthetics to address specific Skin Concerns and deliver comprehensive Skin Treatments for overall skin health." },
+  { title: "Hair", img: "/images/services/hair-care.webp", category: "hair", cta: "Explore Hair Treatments", text: "Carefully assessed Hair & Scalp treatments focused on managing hair fall, promoting growth, and restoring clinical balance." },
+  { title: "Aesthetic Care", img: "/images/services/aesthetic-care.webp", category: "doctor-led-treatments", cta: "Explore Aesthetic Care", text: "Premium Doctor-Led Treatments, Laser therapies, and advanced aesthetic care designed to safely enhance and rejuvenate." },
 ];
 
 const featured = [
-  { title: "Acne & Acne Marks", slug: "acne-active-acne", img: "/images/services/treatments/acne-active-acne.png", text: "Targeted Skin Treatments and clinically responsible approaches for active acne and stubborn acne marks." },
-  { title: "Pigmentation", slug: "pigmentation", img: "/images/services/treatments/pigmentation.png", text: "Advanced protocols, including targeted Laser & Light therapies, to manage uneven skin tone and pigmentation." },
-  { title: "Hair Fall", slug: "hair-fall-hair-thinning", img: "/images/services/treatments/hair-fall-hair-thinning.png", text: "Specialised Hair & Scalp assessments and focused treatments designed to effectively address hair fall concerns." },
-  { title: "Skin Rejuvenation", slug: "fire-ice-facial", img: "/images/services/treatments/fire-ice-facial.png", text: "Aesthetic refreshment driven by specialised Doctor-Led Treatments to improve overall skin vitality and appearance." },
+  { title: "Acne & Acne Marks", slug: "acne-active-acne", img: "/images/services/treatments/acne-active-acne.webp", text: "Targeted Skin Treatments and clinically responsible approaches for active acne and stubborn acne marks." },
+  { title: "Pigmentation", slug: "pigmentation", img: "/images/services/treatments/pigmentation.webp", text: "Advanced protocols, including targeted Laser & Light therapies, to manage uneven skin tone and pigmentation." },
+  { title: "Hair Fall", slug: "hair-fall-hair-thinning", img: "/images/services/treatments/hair-fall-hair-thinning.webp", text: "Specialised Hair & Scalp assessments and focused treatments designed to effectively address hair fall concerns." },
+  { title: "Skin Rejuvenation", slug: "fire-ice-facial", img: "/images/services/treatments/fire-ice-facial.webp", text: "Aesthetic refreshment driven by specialised Doctor-Led Treatments to improve overall skin vitality and appearance." },
 ];
 
 const approach = [
@@ -104,10 +104,21 @@ function HomePage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [selectedInstagramVideo]);
 
+  useEffect(() => {
+    const v = approachVideo.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting && !v.dataset["userPaused"]) v.play().catch(() => {});
+      else if (!e?.isIntersecting) v.pause();
+    }, { threshold: 0.25 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
   const toggleApproachVideo = () => {
     const v = approachVideo.current;
     if (!v) return;
-    if (v.paused) { v.play(); setVideoPaused(false); } else { v.pause(); setVideoPaused(true); }
+    if (v.paused) { delete v.dataset["userPaused"]; v.play(); setVideoPaused(false); } else { v.dataset["userPaused"] = "1"; v.pause(); setVideoPaused(true); }
   };
   const toggleApproachSound = () => {
     const v = approachVideo.current;
@@ -185,9 +196,6 @@ function HomePage() {
         <div className="absolute bottom-8 md:bottom-12 left-0 right-0 z-20 px-6 md:px-12">
           <div className="max-w-[90rem] mx-auto flex items-end justify-between">
             <div className="flex items-center gap-5">
-              <span className={`text-[0.7rem] tracking-[0.2em] tabular-nums ${textPrimary}`}>
-                {String(currentSlide + 1).padStart(2, "0")} <span className="opacity-50">/ {String(slides.length).padStart(2, "0")}</span>
-              </span>
               <div className="flex gap-2 md:gap-3 items-center">
                 {slides.map((_, index) => (
                   <button
@@ -203,10 +211,6 @@ function HomePage() {
                   </button>
                 ))}
               </div>
-            </div>
-            <div className={`hidden md:flex flex-col items-center gap-3 ${textPrimary}`}>
-              <span className="text-[0.6rem] uppercase tracking-[0.3em] [writing-mode:vertical-rl]">Scroll</span>
-              <span className="relative block h-14 w-[1px] bg-current/20 overflow-hidden"><span className="scroll-cue absolute inset-0 bg-current" /></span>
             </div>
           </div>
         </div>
@@ -265,7 +269,7 @@ function HomePage() {
 
           <div className="w-full lg:w-[55%] relative">
             <Reveal variant="clip" className="relative w-full aspect-[4/5] sm:aspect-[4/3] lg:aspect-[6/5] xl:aspect-[4/3] overflow-hidden rounded-[1.25rem]">
-              <img src="/images/about/about-story.png" alt="Inside SkinnĆ Aesthetics Clinic" loading="lazy" decoding="async" className="w-full h-full object-cover parallax-img" />
+              <img src="/images/about/about-story.webp" alt="Inside SkinnĆ Aesthetics Clinic" loading="lazy" decoding="async" className="w-full h-full object-cover parallax-img" />
             </Reveal>
             <Reveal delay={600} className="absolute -bottom-8 left-4 md:-left-10 z-10">
               <div className="float-y flex items-center gap-4 glass bg-white/75 rounded-2xl px-6 py-5 shadow-[0_24px_60px_rgba(62,48,40,0.15)]">
@@ -299,7 +303,6 @@ function HomePage() {
                 <Link to="/services" search={{ category: s.category }} className="group relative block aspect-[3/4] overflow-hidden rounded-[1.25rem] bg-[#3E3028]">
                   <img src={s.img} alt={`${s.title} treatments`} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1A1512]/90 via-[#1A1512]/25 to-transparent transition-opacity duration-500 md:opacity-80 group-hover:opacity-100" />
-                  <span className="absolute top-6 left-6 text-[0.65rem] tracking-[0.25em] text-[#F9F6F0]/80">0{i + 1}</span>
                   <span className="absolute top-5 right-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#F9F6F0]/40 text-[#F9F6F0] backdrop-blur-sm transition-all duration-500 group-hover:bg-[#F9F6F0] group-hover:text-[#3E3028] group-hover:rotate-45">
                     <ArrowUpRight className="w-5 h-5" />
                   </span>
@@ -340,7 +343,6 @@ function HomePage() {
               >
                 <img src={f.img} alt={f.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1A1512]/90 via-[#1A1512]/30 to-[#1A1512]/10" />
-                <span className="absolute top-6 left-6 text-[0.8rem] font-medium tracking-[0.2em] text-[#F9F6F0]/60 transition-colors duration-500 group-hover:text-[#F9F6F0]/80">0{i + 1}</span>
                 <div className="absolute inset-x-0 bottom-0 p-7 text-[#F9F6F0]">
                   <h3 className="font-serif text-[1.6rem] leading-[1.1] mb-3">{f.title}</h3>
                   {/* Collapsed (0fr) on desktop until hover so every title sits on the same baseline */}
@@ -366,7 +368,8 @@ function HomePage() {
               <video
                 ref={approachVideo}
                 src="/videos/approach-video.mp4"
-                autoPlay muted loop playsInline
+                muted loop playsInline preload="none"
+                poster="/images/posters/approach.webp"
                 aria-label="A look inside the clinic"
                 onTimeUpdate={(e) => { const v = e.currentTarget; if (v.duration) setVideoProgress((v.currentTime / v.duration) * 100); }}
                 className="absolute inset-0 w-full h-full object-cover"
@@ -407,7 +410,6 @@ function HomePage() {
                 <Reveal key={a.title} delay={i * 80}>
                   <li className="group relative py-8 lg:py-10 border-b border-[#F9F6F0]/15 flex gap-6 sm:gap-10 cursor-default">
                     <span aria-hidden="true" className="absolute left-0 bottom-[-1px] h-[1px] w-full origin-left scale-x-0 bg-[#D9BFA0] transition-transform duration-700 group-hover:scale-x-100" />
-                    <span className="text-[0.8rem] font-medium tracking-[0.1em] mt-2 text-[#A49688] shrink-0 transition-colors duration-300 group-hover:text-[#D9BFA0]">0{i + 1}</span>
                     <div className="transition-transform duration-500 group-hover:translate-x-2">
                       <h3 className="font-serif text-[1.35rem] lg:text-[1.55rem] leading-tight mb-2">{a.title}</h3>
                       <p className="text-[#D5CCBF] text-[0.95rem] lg:text-[1rem] leading-[1.7] max-w-lg">{a.text}</p>
@@ -494,8 +496,7 @@ function HomePage() {
                   className={`group relative w-full overflow-hidden rounded-[1rem] bg-[#E2D8CB] text-left ${index === 4 ? "aspect-[16/10] md:aspect-[9/16]" : "aspect-[9/16]"} block`}
                   aria-label={`Play Instagram video ${index + 1}`}
                 >
-                  {/* #t=0.1 makes browsers paint the first frame instead of a blank box */}
-                  <video src={`${video}#t=0.1`} muted loop playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                    <video src={video} poster={video.replace("/videos/instagram/", "/images/posters/").replace(".mp4", ".webp")} muted loop playsInline preload="none" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <span className="absolute inset-0 bg-gradient-to-t from-[#1A1512]/50 to-transparent opacity-70 group-hover:opacity-30 transition-opacity duration-500" />
                   <span className="absolute inset-0 flex items-center justify-center">
                     <span className="flex items-center justify-center w-14 h-14 rounded-full bg-[#F9F6F0]/90 backdrop-blur text-[#3E3028] shadow-lg transition-all duration-500 group-hover:scale-75 group-hover:opacity-0">

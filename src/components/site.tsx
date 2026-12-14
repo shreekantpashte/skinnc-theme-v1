@@ -48,7 +48,6 @@ export function PageHero({ image, eyebrow, title, subtitle, children }: { image?
         {children && <div className="fade-up mt-10" style={{ animationDelay: "700ms" }}>{children}</div>}
         </div>
       </div>
-      <span aria-hidden="true" className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block h-12 w-[1px] bg-[#F9F6F0]/20 overflow-hidden"><span className="scroll-cue absolute inset-0 bg-[#F9F6F0]" /></span>
     </main>
   );
 }

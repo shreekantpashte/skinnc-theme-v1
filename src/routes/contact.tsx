@@ -269,7 +269,7 @@ function ContactPage() {
             ].map((step, i) => (
               <Reveal key={step.title} delay={150 + i * 150}>
                 <li className="group relative flex flex-col items-center text-center">
-                  <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#F9F6F0] border border-[#D5CCBF] text-[0.8rem] font-medium tracking-[0.1em] text-[#3E3028] mb-8 transition-all duration-500 group-hover:bg-[#3E3028] group-hover:text-[#F9F6F0] group-hover:scale-110">0{i + 1}</span>
+                  <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#F9F6F0] border border-[#D5CCBF] text-[0.8rem] font-medium tracking-[0.1em] text-[#3E3028] mb-8 transition-all duration-500 group-hover:bg-[#3E3028] group-hover:text-[#F9F6F0] group-hover:scale-110"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-current" /></span>
                   <h3 className="font-serif text-[1.35rem] text-[#3E3028] mb-3">{step.title}</h3>
                   <p className="text-[#66574D] text-[0.98rem] leading-[1.7] max-w-xs">{step.text}</p>
                 </li>

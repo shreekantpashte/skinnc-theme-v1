@@ -115,30 +115,30 @@ const categories = ["ALL", "SKIN CONCERNS", "SKIN TREATMENTS", "LASER & LIGHT", 
 
 const slugify = (str: string) => str.toLowerCase().replace(/ & /g, '-').replace(/ \/ /g, '-').replace(/ /g, '-').replace(/\//g, '-');
 const treatmentImages: Record<string, string> = {
-  "acne-active-acne": "/images/services/treatments/acne-active-acne.png",
-  "acne-marks": "/images/services/treatments/acne-marks.png",
-  "acne-scars": "/images/services/treatments/acne-scars.png",
-  "pigmentation": "/images/services/treatments/pigmentation.png",
-  "dull-skin": "/images/services/treatments/dull-skin.png",
-  "uneven-skin-tone": "/images/services/treatments/uneven-skin-tone.png",
-  "uneven-skin-texture": "/images/services/treatments/uneven-skin-texture.png",
-  "brightening-treatments": "/images/services/treatments/brightening-treatments.png",
-  "chemical-peels": "/images/services/treatments/chemical-peels.png",
-  "hydrafacial": "/images/services/treatments/hydrafacial.png",
-  "carbon-facial": "/images/services/treatments/carbon-facial.png",
-  "fire-ice-facial": "/images/services/treatments/fire-ice-facial.png",
-  "oxygeneo-facial": "/images/services/treatments/oxygeneo-facial.png",
-  "foaming-enzyme-facial": "/images/services/treatments/foaming-enzyme-facial.png",
-  "laser-hair-reduction": "/images/services/treatments/laser-hair-reduction.png",
-  "ipl": "/images/services/treatments/ipl.png",
-  "hair-fall-hair-thinning": "/images/services/treatments/hair-fall-hair-thinning.png",
-  "gfc-hair-treatment": "/images/services/treatments/gfc-hair-treatment.png",
-  "prp-hair-treatment": "/images/services/treatments/prp-hair-treatment.png",
-  "dandruff-scalp-care": "/images/services/treatments/dandruff-scalp-care.png",
-  "gfc": "/images/services/treatments/gfc.png",
-  "prp": "/images/services/treatments/prp.png",
-  "iv-treatments": "/images/services/treatments/iv-treatments.png",
-  "medical-consultation": "/images/services/treatments/medical-consultation.png",
+  "acne-active-acne": "/images/services/treatments/acne-active-acne.webp",
+  "acne-marks": "/images/services/treatments/acne-marks.webp",
+  "acne-scars": "/images/services/treatments/acne-scars.webp",
+  "pigmentation": "/images/services/treatments/pigmentation.webp",
+  "dull-skin": "/images/services/treatments/dull-skin.webp",
+  "uneven-skin-tone": "/images/services/treatments/uneven-skin-tone.webp",
+  "uneven-skin-texture": "/images/services/treatments/uneven-skin-texture.webp",
+  "brightening-treatments": "/images/services/treatments/brightening-treatments.webp",
+  "chemical-peels": "/images/services/treatments/chemical-peels.webp",
+  "hydrafacial": "/images/services/treatments/hydrafacial.webp",
+  "carbon-facial": "/images/services/treatments/carbon-facial.webp",
+  "fire-ice-facial": "/images/services/treatments/fire-ice-facial.webp",
+  "oxygeneo-facial": "/images/services/treatments/oxygeneo-facial.webp",
+  "foaming-enzyme-facial": "/images/services/treatments/foaming-enzyme-facial.webp",
+  "laser-hair-reduction": "/images/services/treatments/laser-hair-reduction.webp",
+  "ipl": "/images/services/treatments/ipl.webp",
+  "hair-fall-hair-thinning": "/images/services/treatments/hair-fall-hair-thinning.webp",
+  "gfc-hair-treatment": "/images/services/treatments/gfc-hair-treatment.webp",
+  "prp-hair-treatment": "/images/services/treatments/prp-hair-treatment.webp",
+  "dandruff-scalp-care": "/images/services/treatments/dandruff-scalp-care.webp",
+  "gfc": "/images/services/treatments/gfc.webp",
+  "prp": "/images/services/treatments/prp.webp",
+  "iv-treatments": "/images/services/treatments/iv-treatments.webp",
+  "medical-consultation": "/images/services/treatments/medical-consultation.webp",
 };
 
 const categoryAliases: Record<string, string> = { skin: "SKIN TREATMENTS", facials: "SKIN TREATMENTS", hair: "HAIR & SCALP" };
@@ -187,7 +187,6 @@ function FAQAccordion({ question, answer, index }: { question: string; answer: s
         aria-expanded={isOpen}
         className="w-full py-6 px-2 md:px-6 flex items-center gap-5 text-left group"
       >
-        <span className="text-[0.7rem] tracking-[0.2em] text-[#A49688] shrink-0">{String(index + 1).padStart(2, "0")}</span>
         <span className="flex-1 font-serif text-[1.1rem] md:text-[1.25rem] text-[#3E3028] group-hover:text-[#8A6E58] transition-colors">{question}</span>
         <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${isOpen ? "rotate-45 bg-[#3E3028] border-[#3E3028] text-[#F9F6F0]" : "border-[#D5CCBF] text-[#A49688] group-hover:border-[#3E3028]"}`}>
           <Plus className="w-4 h-4" />
@@ -263,7 +262,7 @@ function ServicesPage() {
   return (
     <>
       <PageHero
-        image="/images/services/service-hero.png"
+        image="/images/services/service-hero.webp"
         eyebrow="Our Services"
         title="Services"
         subtitle="Explore our skin, hair and facial care services, designed around your individual concerns and needs."
